@@ -69,3 +69,12 @@ This audit used the publisher's indexed full-text rendering, not a downloaded an
 ### Consequence for the benchmark
 
 The primary article is now textually inspectable enough to establish its figure map, membrane geometry, area, and reported repeatability. It is not yet sufficient to populate the primary observation ledger or to validate the 2020 Figure 3 digitization. Keep the eight-case matrix provisional until the primary figure panels and full boundary conditions are independently recovered. The 1998 IECR series remains a separate dataset; the area difference (33.7 vs 34.6 × 10⁻⁴ m²) is still unresolved and must not be normalized away without source evidence.
+
+
+### Additional primary-text result: polarization interpretation
+
+The indexed Introduction defines the conventional temperature-polarization coefficient as the ratio of the temperature difference at the membrane surfaces to the corresponding bulk-phase temperature difference, and defines the salt concentration-polarization ratio at the hot membrane surface relative to the feed bulk concentration. The authors introduce a separate vapour-pressure polarization coefficient, (f=(p_{m1}-p_{m2})/(p_{b1}-p_{b2})), to represent the effective vapour-pressure driving-force ratio. They explicitly caution that the usual linearized relation between vapour-pressure difference and temperature difference is only an approximation for water or dilute solutions at limited temperature differences; it becomes increasingly inaccurate as feed salinity rises.
+
+The indexed Conclusions section states that, **for the experiments studied**, temperature polarization was important while concentration polarization had an insignificant influence. This is a source-specific reported interpretation, not a universal claim that concentration polarization is negligible in DCMD. It must not be generalized to other salinities, membranes, module geometries, or operating regimes without separate evidence.
+
+This text-level recovery does not resolve the numerical benchmark. The exact three recirculation rates, temperature ranges, plotted values, and the continuation of the maximum-error statement remain unavailable in the accessible rendering. The observation ledger therefore remains empty.
