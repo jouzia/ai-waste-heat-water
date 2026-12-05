@@ -14,6 +14,7 @@ outside this layer.
 """
 
 from dataclasses import dataclass
+from math import isfinite
 from typing import Literal
 
 from .channel_enthalpy import advance_wyon_stream_enthalpy
@@ -150,6 +151,33 @@ def simulate_dcmd_channel(
     permeate_in_temperature_c: float,
 ) -> ChannelResult:
     """Simulate co-current or counter-current DCMD with explicit axial control volumes."""
+    numeric_inputs = (
+        config.membrane_area_m2,
+        config.membrane_permeance_kg_m2_h_bar,
+        config.latent_heat_kwh_th_per_kg,
+        config.membrane_thermal_conductivity_w_m_k,
+        config.membrane_thickness_m,
+        config.feed_heat_transfer_coefficient_w_m2_k,
+        config.permeate_heat_transfer_coefficient_w_m2_k,
+        config.feed_mass_flow_kg_h,
+        config.permeate_mass_flow_kg_h,
+        config.feed_cp_kj_kg_k,
+        config.permeate_cp_kj_kg_k,
+        config.feed_salinity_g_kg,
+        config.duration_h,
+        config.cells,
+        config.water_activity_override,
+        config.salt_mass_transfer_coefficient_m_s,
+        config.solvent_density_kg_m3,
+        config.counter_current_max_iterations,
+        config.counter_current_relaxation,
+        config.counter_current_temperature_tolerance_c,
+        config.counter_current_mass_tolerance_relative,
+    )
+    if not all(value is None or isfinite(value) for value in numeric_inputs):
+        raise ValueError("channel configuration values must be finite")
+    if not isfinite(feed_in_temperature_c) or not isfinite(permeate_in_temperature_c):
+        raise ValueError("channel inlet temperatures must be finite")
     if config.membrane_area_m2 <= 0 or config.cells <= 0:
         raise ValueError("membrane area and cells must be positive")
     if config.duration_h <= 0:
