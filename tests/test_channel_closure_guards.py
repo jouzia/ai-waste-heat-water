@@ -1,6 +1,6 @@
 import pytest
 
-import ai_water.md_channel as md_channel
+from ai_water import md_channel
 from ai_water.md_channel import ChannelConfig, simulate_dcmd_channel
 
 
@@ -53,5 +53,23 @@ def test_channel_cpc_closure_raises_when_flux_does_not_converge(monkeypatch):
         simulate_dcmd_channel(
             config=_config(),
             feed_in_temperature_c=60.0,
+            permeate_in_temperature_c=25.0,
+        )
+
+
+
+@pytest.mark.parametrize(
+    ("overrides", "feed_temperature"),
+    [
+        ({}, float("nan")),
+        ({"membrane_permeance_kg_m2_h_bar": float("inf")}, 60.0),
+        ({"salt_mass_transfer_coefficient_m_s": float("nan")}, 60.0),
+    ],
+)
+def test_channel_rejects_non_finite_inputs(overrides, feed_temperature):
+    with pytest.raises(ValueError, match="must be finite"):
+        simulate_dcmd_channel(
+            config=_config(**overrides),
+            feed_in_temperature_c=feed_temperature,
             permeate_in_temperature_c=25.0,
         )
