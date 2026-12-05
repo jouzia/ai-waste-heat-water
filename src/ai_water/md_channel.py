@@ -171,6 +171,8 @@ def simulate_dcmd_channel(
         raise ValueError("heat capacities must be positive")
     if config.energy_balance_mode not in {"sensible_cp", "wyon_enthalpy"}:
         raise ValueError("energy_balance_mode must be sensible_cp or wyon_enthalpy")
+    if config.flow_arrangement not in {"co_current", "counter_current"}:
+        raise ValueError("flow_arrangement must be co_current or counter_current")
     if config.counter_current_max_iterations <= 0:
         raise ValueError("counter-current iteration limit must be positive")
     if not 0 < config.counter_current_relaxation <= 1:
@@ -246,6 +248,10 @@ def simulate_dcmd_channel(
                     if abs(flux - previous_flux) < 1e-8:
                         break
                     previous_flux = flux
+                else:
+                    raise RuntimeError(
+                        "CPC/membrane-flux closure did not converge within 30 iterations"
+                    )
                 cpc = concentration_polarization_coefficient(
                     flux_kg_m2_s=flux / 3600.0,
                     mass_transfer_coefficient_m_s=config.salt_mass_transfer_coefficient_m_s,
