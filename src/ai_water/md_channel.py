@@ -184,6 +184,14 @@ def simulate_dcmd_channel(
         raise ValueError("duration_h must be positive")
     if config.membrane_permeance_kg_m2_h_bar <= 0:
         raise ValueError("membrane permeance must be positive")
+    if config.latent_heat_kwh_th_per_kg <= 0:
+        raise ValueError("latent heat must be positive")
+    if isinstance(config.cells, bool) or not isinstance(config.cells, int):
+        raise ValueError("cells must be a positive integer")
+    if isinstance(config.counter_current_max_iterations, bool) or not isinstance(
+        config.counter_current_max_iterations, int
+    ):
+        raise ValueError("counter-current iteration limit must be a positive integer")
     if config.membrane_thermal_conductivity_w_m_k < 0 or config.membrane_thickness_m <= 0:
         raise ValueError("membrane conductivity must be non-negative and thickness positive")
     if config.feed_heat_transfer_coefficient_w_m2_k <= 0 or config.permeate_heat_transfer_coefficient_w_m2_k <= 0:
