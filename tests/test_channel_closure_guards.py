@@ -41,7 +41,7 @@ def test_channel_cpc_closure_raises_when_flux_does_not_converge(monkeypatch):
     def oscillating_interfaces(**kwargs):
         nonlocal calls
         calls += 1
-        flux = 1.0 if calls % 2 else 2.0
+        flux = 1e-4 if calls % 2 else 2e-4
         return 50.0, 30.0, flux
 
     monkeypatch.setattr(md_channel, "_cell_interfaces", oscillating_interfaces)
