@@ -6,14 +6,24 @@ on:
     paths:
       - "scripts/run_htc_uncertainty_propagation.py"
       - "tests/test_htc_uncertainty_propagation.py"
-      - "src/ai_water/**"
-      - ".github/workflows/htc-uncertainty-propagation.yml"
+      - "src/ai_water/md_channel.py"
+      - "src/ai_water/md_channel_countercurrent.py"
+      - "src/ai_water/channel_enthalpy.py"
+      - "src/ai_water/channel_transport.py"
+      - "src/ai_water/md.py"
+      - "src/ai_water/wyon_2025_enthalpy.py"
+      - "pyproject.toml"
   pull_request:
     paths:
       - "scripts/run_htc_uncertainty_propagation.py"
       - "tests/test_htc_uncertainty_propagation.py"
-      - "src/ai_water/**"
-      - ".github/workflows/htc-uncertainty-propagation.yml"
+      - "src/ai_water/md_channel.py"
+      - "src/ai_water/md_channel_countercurrent.py"
+      - "src/ai_water/channel_enthalpy.py"
+      - "src/ai_water/channel_transport.py"
+      - "src/ai_water/md.py"
+      - "src/ai_water/wyon_2025_enthalpy.py"
+      - "pyproject.toml"
   workflow_dispatch:
 
 permissions:
