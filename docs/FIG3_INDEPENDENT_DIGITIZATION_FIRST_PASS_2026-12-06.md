@@ -16,7 +16,7 @@ The retrieval manifest records DOI 10.1038/s41598-020-73964-7, publisher media U
 
 A fresh 40-marker first pass was made from the archived publisher raster before opening the repository's prior first-pass and review-pass CSVs. It contains 20 points per panel: five points for each of four legend series. Raw pixel centres are retained alongside linearly calibrated values. The y values remain in the figure's plotted units, (10^3 J_m) in kg m⁻² s⁻¹; no SI conversion was applied.
 
-This is a separate extraction pass, but **not yet a protocol-complete independent digitization**: the protocol calls for a fresh high-resolution PDF render, a native digitizer project, a second blinded extraction, and an uncertainty estimate. Those items remain outstanding.
+The two lowest-temperature symbols for 0.55 M and 1.15 M in panel 3a overlap closely; both are explicitly flagged in the CSV for series-identity adjudication. This is a separate extraction pass, but **not yet a protocol-complete independent digitization**: the protocol calls for a fresh high-resolution PDF render, a native digitizer project, a second blinded extraction, and an uncertainty estimate. Those items remain outstanding.
 
 ## Calibration
 
