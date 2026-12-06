@@ -13,7 +13,6 @@ on:
       - "src/ai_water/md.py"
       - "src/ai_water/wyon_2025_enthalpy.py"
       - "pyproject.toml"
-      - ".github/workflows/htc-uncertainty-propagation.yml"
   pull_request:
     paths:
       - "scripts/run_htc_uncertainty_propagation.py"
