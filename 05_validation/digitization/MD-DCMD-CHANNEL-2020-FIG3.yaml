@@ -61,7 +61,7 @@ independent_first_pass:
   status: provisional_not_adjudicated_repeat_pending
   scientific_use: prohibited_for_fitting_scoring_or_validation
 retrieval_audit_2026_10_13:
-  status: blocked
+  status: historical_failures_resolved_by_manual_retrieval_2026_12_06
   workflow_runs: [38438187768, 38438322469, 38438434964, 38438535230, 38438571303, 38438595862, 38438747994, 38438776671]
   observed_failures:
     - "Springer media endpoint returned text/html rather than image bytes to the automated runner."
