@@ -1,7 +1,5 @@
 """Guard the transcription and provenance of the 1998 Table 1 coefficients."""
 
-from __future__ import annotations
-
 import csv
 from pathlib import Path
 
