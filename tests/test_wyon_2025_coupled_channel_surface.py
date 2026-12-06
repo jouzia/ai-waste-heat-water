@@ -65,7 +65,7 @@ def test_coupled_wyon_surface_solver_reports_nonconvergence():
 
 @pytest.mark.parametrize(
     ("relaxation", "temperature_tolerance_c", "max_iterations"),
-    [(0.0, 1e-8, 100), (1.1, 1e-8, 100), (0.5, 0.0, 100), (0.5, 1e-8, 0)],
+    [(0.0, 1e-8, 100), (1.1, 1e-8, 100), (0.5, 0.0, 100)],
 )
 def test_coupled_wyon_surface_solver_validates_iteration_controls(
     relaxation, temperature_tolerance_c, max_iterations
@@ -76,6 +76,49 @@ def test_coupled_wyon_surface_solver_validates_iteration_controls(
             temperature_tolerance_c=temperature_tolerance_c,
             max_iterations=max_iterations,
         )
+
+
+@pytest.mark.parametrize("max_iterations", [0, -1])
+def test_coupled_wyon_surface_solver_rejects_nonpositive_iteration_limits(
+    max_iterations,
+):
+    with pytest.raises(ValueError, match="max_iterations must be positive"):
+        _solve_coupled_case(max_iterations=max_iterations)
+
+
+@pytest.mark.parametrize("max_iterations", [1.5, True, False])
+def test_coupled_wyon_surface_solver_rejects_noninteger_iteration_limits(
+    max_iterations,
+):
+    with pytest.raises(TypeError, match="max_iterations must be a positive integer"):
+        _solve_coupled_case(max_iterations=max_iterations)
+
+
+@pytest.mark.parametrize("temperature_tolerance_c", [float("nan"), float("inf")])
+def test_coupled_wyon_surface_solver_rejects_nonfinite_temperature_tolerance(
+    temperature_tolerance_c,
+):
+    with pytest.raises(ValueError, match="temperature_tolerance_c must be finite"):
+        _solve_coupled_case(temperature_tolerance_c=temperature_tolerance_c)
+
+
+@pytest.mark.parametrize("relaxation", [float("nan"), float("inf")])
+def test_coupled_wyon_surface_solver_rejects_nonfinite_relaxation(relaxation):
+    with pytest.raises(ValueError, match="relaxation must be finite"):
+        _solve_coupled_case(relaxation=relaxation)
+
+
+@pytest.mark.parametrize(
+    ("parameter", "value"),
+    [
+        ("temperature_tolerance_c", True),
+        ("relaxation", True),
+        ("max_iterations", 1.5),
+    ],
+)
+def test_coupled_wyon_surface_solver_rejects_invalid_control_types(parameter, value):
+    with pytest.raises(TypeError):
+        _solve_coupled_case(**{parameter: value})
 
 
 
