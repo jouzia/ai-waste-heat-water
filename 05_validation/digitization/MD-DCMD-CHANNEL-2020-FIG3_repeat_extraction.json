@@ -51,8 +51,7 @@
     ]
   },
   "repeat_csv_sha256": "061efb26430c6f803a1a7137b45247472a411702a51da4928a0eb09774e6b4f5",
-  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation"
-,
+  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation",
   "publisher_pdf_text_layer": {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545101/pdf/",
     "access": "searchable text layer retrieved through web source",
