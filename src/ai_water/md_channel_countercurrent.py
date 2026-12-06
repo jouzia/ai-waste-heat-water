@@ -6,6 +6,8 @@ permeate-backward energy sweeps. It is intentionally separate so the
 existing co-current implementation remains backward compatible.
 """
 
+from math import isfinite
+
 from .channel_enthalpy import advance_wyon_stream_enthalpy
 from .channel_transport import concentration_polarization_coefficient, interface_salinity_g_kg
 from .md import seawater_water_activity
@@ -19,12 +21,32 @@ def simulate_countercurrent_dcmd_channel(*, config: ChannelConfig, feed_in_tempe
     is the permeate inlet at x=L. The coupled bulk-temperature boundary
     condition is solved iteratively; no parameter fitting is performed.
     """
+    numeric_inputs = (
+        config.membrane_area_m2, config.membrane_permeance_kg_m2_h_bar,
+        config.latent_heat_kwh_th_per_kg, config.membrane_thermal_conductivity_w_m_k,
+        config.membrane_thickness_m, config.feed_heat_transfer_coefficient_w_m2_k,
+        config.permeate_heat_transfer_coefficient_w_m2_k, config.feed_mass_flow_kg_h,
+        config.permeate_mass_flow_kg_h, config.feed_cp_kj_kg_k,
+        config.permeate_cp_kj_kg_k, config.feed_salinity_g_kg, config.duration_h,
+        config.cells, config.water_activity_override, config.salt_mass_transfer_coefficient_m_s,
+        config.solvent_density_kg_m3, max_iterations, tolerance_c,
+    )
+    if not all(value is None or isfinite(value) for value in numeric_inputs):
+        raise ValueError("counter-current channel inputs must be finite")
+    if not isfinite(feed_in_temperature_c) or not isfinite(permeate_in_temperature_c):
+        raise ValueError("channel inlet temperatures must be finite")
+    if isinstance(config.cells, bool) or not isinstance(config.cells, int):
+        raise TypeError("cells must be a positive integer")
+    if isinstance(max_iterations, bool) or not isinstance(max_iterations, int):
+        raise TypeError("iteration limit must be a positive integer")
     if config.membrane_area_m2 <= 0 or config.cells <= 0:
         raise ValueError("membrane area and cells must be positive")
     if config.duration_h <= 0:
         raise ValueError("duration_h must be positive")
     if config.membrane_permeance_kg_m2_h_bar <= 0:
         raise ValueError("membrane permeance must be positive")
+    if config.latent_heat_kwh_th_per_kg <= 0:
+        raise ValueError("latent heat must be positive")
     if config.membrane_thermal_conductivity_w_m_k < 0 or config.membrane_thickness_m <= 0:
         raise ValueError("membrane conductivity must be non-negative and thickness positive")
     if config.feed_heat_transfer_coefficient_w_m2_k <= 0 or config.permeate_heat_transfer_coefficient_w_m2_k <= 0:
@@ -33,6 +55,8 @@ def simulate_countercurrent_dcmd_channel(*, config: ChannelConfig, feed_in_tempe
         raise ValueError("channel mass-flow rates must be positive")
     if max_iterations <= 0 or tolerance_c <= 0:
         raise ValueError("iteration limit and tolerance must be positive")
+    if config.water_activity_override is not None and not 0 < config.water_activity_override <= 1:
+        raise ValueError("water activity override must be in (0,1]")
     if config.salt_mass_transfer_coefficient_m_s is not None:
         if config.salt_mass_transfer_coefficient_m_s <= 0:
             raise ValueError("salt mass-transfer coefficient must be positive")
