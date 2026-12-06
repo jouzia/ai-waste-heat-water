@@ -77,19 +77,20 @@ def test_channel_rejects_non_finite_inputs(overrides, feed_temperature):
 
 
 @pytest.mark.parametrize(
-    ("overrides", "message"),
+    ("overrides", "exception", "message"),
     [
-        ({"latent_heat_kwh_th_per_kg": 0.0}, "latent heat must be positive"),
-        ({"latent_heat_kwh_th_per_kg": -1.0}, "latent heat must be positive"),
-        ({"cells": 1.5}, "cells must be a positive integer"),
+        ({"latent_heat_kwh_th_per_kg": 0.0}, ValueError, "latent heat must be positive"),
+        ({"latent_heat_kwh_th_per_kg": -1.0}, ValueError, "latent heat must be positive"),
+        ({"cells": 1.5}, TypeError, "cells must be a positive integer"),
         (
             {"counter_current_max_iterations": 2.5},
+            TypeError,
             "counter-current iteration limit must be a positive integer",
         ),
     ],
 )
-def test_channel_rejects_invalid_physical_and_solver_controls(overrides, message):
-    with pytest.raises(ValueError, match=message):
+def test_channel_rejects_invalid_physical_and_solver_controls(overrides, exception, message):
+    with pytest.raises(exception, match=message):
         simulate_dcmd_channel(
             config=_config(**overrides),
             feed_in_temperature_c=60.0,
