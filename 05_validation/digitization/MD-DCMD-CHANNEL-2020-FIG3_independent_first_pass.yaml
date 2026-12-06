@@ -1,0 +1,54 @@
+source_id: MD-DCMD-CHANNEL-2020
+source_doi: "10.1038/s41598-020-73964-7"
+source_article: "Keshavarzzadeh (2020), Scientific Reports 10, 16790"
+figure: "Figure 3"
+source_class: secondary_source_reproduction
+source_image:
+  url: "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41598-020-73964-7/MediaObjects/41598_2020_73964_Fig3_HTML.png"
+  license: "CC BY 4.0, subject to article third-party-material qualifications"
+  retrieval_workflow_run_id: 47641064569
+  retrieval_workflow_run_url: "https://github.com/jouzia/ai-waste-heat-water/actions/runs/47641064569"
+  artifact_id: 15983897351
+  artifact_url: "https://github.com/jouzia/ai-waste-heat-water/actions/runs/47641064569/artifacts/15983897351"
+  retrieved_at_utc: "2026-12-06T10:56:25Z"
+  dimensions_px: [685, 1567]
+  sha256: "6fcc9f6d0bea5130ddda610fd590bfd372b302bb40cdb4be42be37f2eb7b3abc"
+extraction:
+  status: provisional_independent_first_pass
+  date: "2026-12-06"
+  method: "Manual marker-centre reading with colour-component localization assistance, using the archived publisher raster."
+  source_input_note: "This pass used the publisher-hosted figure raster, not a fresh high-resolution render of the original PDF. The PDF-render extraction required by the full protocol remains outstanding."
+  panels:
+    "3a": {recirculation_rate_cm3_s: 7, x_axis: "average feed bulk temperature (K)", y_axis: "10^3 * J_m (kg m^-2 s^-1)"}
+    "3b": {recirculation_rate_cm3_s: 11, x_axis: "average feed bulk temperature (K)", y_axis: "10^3 * J_m (kg m^-2 s^-1)"}
+  series_labels: ["zero_salinity", "0.55_M", "1.15_M", "1.67_M"]
+  point_count: 40
+  points_per_panel: 20
+  raw_pixel_coordinates_preserved: true
+  flux_conversion: withheld
+  calibration:
+    method: "linear least-squares pixel-to-axis mapping"
+    x_tick_values_K: [290, 300, 310, 320, 330]
+    y_tick_values_plotted: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
+    "3a":
+      x_tick_pixel_positions: [89, 232, 377, 521, 665]
+      y_tick_pixel_positions: [588, 490, 393, 295, 202, 106, 10]
+      max_anchor_residual_x_K: 0.0486
+      max_anchor_residual_y_plotted_units: 0.0142
+    "3b":
+      x_tick_pixel_positions: [94, 235, 376, 517, 658]
+      y_tick_pixel_positions: [1387, 1293, 1199, 1105, 1011, 918, 824]
+      max_anchor_residual_x_K: 0.0
+      max_anchor_residual_y_plotted_units: 0.0025
+  independent_repeat: pending
+  adjudication: pending
+  extraction_uncertainty: "Not yet estimated from a blinded repeat; do not treat calibration residuals as total digitization uncertainty."
+comparison:
+  prior_first_pass_csv: "04_experiments/literature_benchmarks/MD-DCMD-MARTINEZ-1999_SECONDARY-FIG3_first_pass.csv"
+  prior_review_pass_csv: "04_experiments/literature_benchmarks/MD-DCMD-MARTINEZ-1999_SECONDARY-FIG3_review_pass.csv"
+  status: "Compared after this CSV was frozen. Several discrepancies exceed the predeclared visual-adjudication thresholds; see the accompanying report."
+scientific_use:
+  primary_observation_ledger_updated: false
+  model_fitting_scoring_or_validation: prohibited
+  quantitative_validation_claims: false
+  final_validation_gate: "INCOMPLETE"
