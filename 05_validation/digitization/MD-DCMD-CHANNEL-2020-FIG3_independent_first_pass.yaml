@@ -25,6 +25,15 @@ extraction:
   point_count: 40
   points_per_panel: 20
   raw_pixel_coordinates_preserved: true
+  visual_flags:
+    - panel: "3a"
+      point_order_left_to_right: 1
+      series: "0.55_M"
+      flag: "overlapping_low_temperature_markers_series_identity_requires_adjudication"
+    - panel: "3a"
+      point_order_left_to_right: 1
+      series: "1.15_M"
+      flag: "overlapping_low_temperature_markers_series_identity_requires_adjudication"
   flux_conversion: withheld
   calibration:
     method: "linear least-squares pixel-to-axis mapping"
