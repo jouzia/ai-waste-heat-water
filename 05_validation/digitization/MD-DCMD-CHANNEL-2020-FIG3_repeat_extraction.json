@@ -30,15 +30,26 @@
     "Panel 3a's first 0.55 M and 1.15 M markers partially overlap; retain both raw detections and flag series assignment uncertainty.",
     "Panel 3b's first 0.55 M and 1.15 M markers are close but visually separable in the retrieved raster."
   ],
-  "agreement": {
+  "comparison_with_manual_first_pass": {
     "matched_points": 40,
     "maximum_absolute_temperature_difference_K": 0.33586,
     "maximum_absolute_plotted_flux_difference": 0.02665,
     "temperature_review_threshold_K": 1.0,
     "plotted_flux_review_threshold": 0.15,
-    "threshold_exceedances": 0,
-    "interpretation": "Agreement between two extraction methods applied to the same raster. Not experimental repeatability, measurement uncertainty, or physical model validation."
+    "threshold_exceedances": 0
+  },
+  "comparison_with_older_colour_assisted_review_pass": {
+    "matched_points": 40,
+    "maximum_absolute_temperature_difference_K": 0.59015,
+    "maximum_absolute_plotted_flux_difference": 0.18047,
+    "temperature_review_threshold_K": 1.0,
+    "plotted_flux_review_threshold": 0.15,
+    "threshold_exceedances": 2,
+    "flagged_points": [
+      {"panel": "3a", "salinity_mol_l": 0.0, "point_order": 5, "delta_plotted_flux": -0.18047},
+      {"panel": "3a", "salinity_mol_l": 0.55, "point_order": 5, "delta_plotted_flux": -0.17776}
+    ]
   },
   "repeat_csv_sha256": "061efb26430c6f803a1a7137b45247472a411702a51da4928a0eb09774e6b4f5",
-  "status": "provisional_same_raster_repeat_pdf_render_pending_not_for_fitting_scoring_or_validation"
+  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation"
 }
