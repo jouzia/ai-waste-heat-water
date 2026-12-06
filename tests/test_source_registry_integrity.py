@@ -1,7 +1,5 @@
 """Guard the scientific source registry against metadata regressions."""
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import yaml
