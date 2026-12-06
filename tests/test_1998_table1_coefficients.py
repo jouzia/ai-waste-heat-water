@@ -3,7 +3,6 @@
 import csv
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "validation" / "MD_1998_TABLE1_INFERRED_COEFFICIENTS.csv"
 
