@@ -13,14 +13,14 @@ This is a separate image-processing pass on the **same raster**. It is not a fre
 ## Outputs
 
 - `04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_extraction.csv` — 40 marker centres, raw pixel coordinates, calibrated plotted coordinates, component geometry and overlap flags.
-- `04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_agreement_summary.csv` — panel/series agreement metrics.
+- `04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_agreement_summary.csv` — comparison against the 2026-12-06 manual first pass.
+- `04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_review_pass_agreement_summary.csv` — comparison against the older colour-assisted review pass.
 - `05_validation/digitization/MD-DCMD-CHANNEL-2020-FIG3_repeat_extraction.json` — source hash, extraction method, axis anchors and limitations.
+- `scripts/repeat_digitize_keshavarzzadeh_fig3.py` — reproducible extractor.
 
 Source image SHA-256: `6fcc9f6d0bea5130ddda610fd590bfd372b302bb40cdb4be42be37f2eb7b3abc`.
 
-## Agreement with the first pass
-
-All 40 points could be matched by panel, concentration and left-to-right order.
+## Comparison A — manual first pass (40 points)
 
 | Diagnostic | Result |
 |---|---:|
@@ -30,19 +30,36 @@ All 40 points could be matched by panel, concentration and left-to-right order.
 | Plotted-flux review threshold | 0.15 |
 | Threshold exceedances | 0 / 40 |
 
-No point crosses either predeclared review threshold. The largest temperature differences occur in panel 3b and are relatively systematic across all four salinity series (approximately 0.19–0.22 K mean absolute difference by series). This pattern is consistent with a small calibration/centroid convention offset and should not be interpreted as marker-level physical disagreement. Calibration residuals have not yet been quantified.
+No point crosses either predeclared review threshold in this comparison. The largest temperature differences occur in panel 3b and are relatively systematic across all four salinity series (approximately 0.19–0.22 K mean absolute difference by series). This pattern is consistent with a small calibration/centroid convention offset; calibration residuals have not yet been quantified.
 
 The largest individual discrepancy is the first 0.55 M marker in panel 3a: 0.32605 K and 0.02665 plotted-flux units. It remains flagged for visual review because the first 0.55 M and 1.15 M markers are partially overlapping in this panel.
 
+## Comparison B — older colour-assisted review pass (40 points)
+
+| Diagnostic | Result |
+|---|---:|
+| Maximum absolute temperature difference | 0.59015 K |
+| Maximum absolute plotted-flux difference | 0.18047 |
+| Temperature review threshold | 1.0 K |
+| Plotted-flux review threshold | 0.15 |
+| Threshold exceedances | 2 / 40 |
+
+Two points exceed the plotted-flux review threshold:
+- Panel 3a, 0 M, point 5: repeat minus review-pass flux = -0.18047.
+- Panel 3a, 0.55 M, point 5: repeat minus review-pass flux = -0.17776.
+
+Neither exceeds the 1.0 K temperature threshold. These are retained as review flags; neither extraction is automatically preferred. The discrepancy is concentrated in the high-temperature end of panel 3a, so the panel's y-axis calibration and the review-pass marker centres require direct visual adjudication.
+
 ## Interpretation and limitations
 
-1. The two extracts agree within the predeclared review thresholds on the same raster. This is an extraction-method agreement diagnostic only.
-2. It does **not** estimate experimental repeatability, measurement uncertainty, or model error.
+1. The repeat agrees with the manual first pass within the predeclared thresholds, but differs from the older review pass at two high-temperature panel 3a points.
+2. These are digitization-agreement diagnostics, not experimental repeatability, measurement uncertainty, or model error.
 3. The panel 3a low-temperature 0.55 M / 1.15 M marker assignment remains ambiguous. Preserve both raw detections; do not average them or force a consensus.
-4. The printed flux-axis multiplier still requires independent verification before converting plotted values to SI.
-5. The source paper's caption cites reference 25 for the symbols, while its validation paragraph identifies reference 37 as Martínez-Díez and Vázquez-González (1999). This citation inconsistency remains documented.
-6. The publisher-PDF fresh-render step remains pending. The current repeat is not represented as a PDF-based extraction.
-7. All points remain secondary-source-derived and prohibited for fitting, scoring, calibration, or validation.
+4. The panel 3b temperature differences against the manual first pass are relatively systematic. Axis calibration residuals remain unquantified.
+5. The printed flux-axis multiplier still requires independent verification before converting plotted values to SI.
+6. The source paper's caption cites reference 25 for the symbols, while its validation paragraph identifies reference 37 as Martínez-Díez and Vázquez-González (1999). This citation inconsistency remains documented.
+7. The publisher-PDF fresh-render step remains pending. The current repeat is not represented as a PDF-based extraction.
+8. All points remain secondary-source-derived and prohibited for fitting, scoring, calibration, or validation.
 
 ## Gate status
 
@@ -51,7 +68,7 @@ The primary 1999 observation ledger remains empty. No model equations, coefficie
 ## Next actions
 
 - Recover a local copy of the publisher PDF and render Figure 3 at high resolution.
-- Repeat axis calibration against explicit tick-centre coordinates and report calibration residuals.
+- Recalibrate both panels against explicit tick-centre coordinates and report residuals.
 - Have a second operator perform a blinded visual extraction from the PDF render.
-- Adjudicate the panel 3a overlapping markers without modifying either raw extraction.
+- Adjudicate the panel 3a low-temperature overlapping markers and two high-temperature review-pass discrepancies without modifying either raw extraction.
 - Verify the flux multiplier from the primary 1999 paper before any physical-unit conversion.
