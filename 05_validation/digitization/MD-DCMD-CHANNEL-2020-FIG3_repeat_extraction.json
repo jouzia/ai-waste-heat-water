@@ -3,7 +3,10 @@
   "doi": "10.1038/s41598-020-73964-7",
   "source_image": "Publisher-hosted Figure 3 raster from retrieval artifact 15983897351",
   "source_image_sha256": "6fcc9f6d0bea5130ddda610fd590bfd372b302bb40cdb4be42be37f2eb7b3abc",
-  "source_image_dimensions_px": [685, 1567],
+  "source_image_dimensions_px": [
+    685,
+    1567
+  ],
   "retrieval_workflow_run_id": 47641064569,
   "retrieval_artifact_id": 15983897351,
   "extraction_date": "2026-12-06",
@@ -11,16 +14,72 @@
   "operator_note": "The repeat CSV was generated before loading or consulting the first-pass CSV. It is a separate image-processing pass on the same publisher-hosted raster, not a fresh PDF render or an independent human operator.",
   "axis_calibration": {
     "panel_3a": {
-      "x_pixel_anchors": [89, 233, 377, 521, 665],
-      "x_values_K": [290, 300, 310, 320, 330],
-      "y_pixel_anchors": [588, 490, 394, 298, 202, 106, 10],
-      "y_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
+      "x_pixel_anchors": [
+        89,
+        233,
+        377,
+        521,
+        665
+      ],
+      "x_values_K": [
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "y_pixel_anchors": [
+        588,
+        490,
+        394,
+        298,
+        202,
+        106,
+        10
+      ],
+      "y_values": [
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5
+      ]
     },
     "panel_3b": {
-      "x_pixel_anchors": [89, 233, 377, 521, 658],
-      "x_values_K": [290, 300, 310, 320, 330],
-      "y_pixel_anchors": [1388, 1294, 1199, 1105, 1011, 917, 824],
-      "y_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
+      "x_pixel_anchors": [
+        89,
+        233,
+        377,
+        521,
+        658
+      ],
+      "x_values_K": [
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "y_pixel_anchors": [
+        1388,
+        1294,
+        1199,
+        1105,
+        1011,
+        917,
+        824
+      ],
+      "y_values": [
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5
+      ]
     },
     "note": "Linear interpolation between visible tick/frame anchors. Calibration residuals have not yet been estimated."
   },
@@ -34,7 +93,7 @@
     "matched_points": 40,
     "maximum_absolute_temperature_difference_K": 0.33586,
     "maximum_absolute_plotted_flux_difference": 0.02665,
-    "temperature_review_threshold_K": 1.0,
+    "temperature_review_threshold_K": 1,
     "plotted_flux_review_threshold": 0.15,
     "threshold_exceedances": 0
   },
@@ -42,14 +101,54 @@
     "matched_points": 40,
     "maximum_absolute_temperature_difference_K": 0.59015,
     "maximum_absolute_plotted_flux_difference": 0.18047,
-    "temperature_review_threshold_K": 1.0,
+    "temperature_review_threshold_K": 1,
     "plotted_flux_review_threshold": 0.15,
     "threshold_exceedances": 2,
     "flagged_points": [
-      {"panel": "3a", "salinity_mol_l": 0.0, "point_order": 5, "delta_plotted_flux": -0.18047},
-      {"panel": "3a", "salinity_mol_l": 0.55, "point_order": 5, "delta_plotted_flux": -0.17776}
+      {
+        "panel": "3a",
+        "salinity_mol_l": 0,
+        "point_order": 5,
+        "delta_plotted_flux": -0.18047
+      },
+      {
+        "panel": "3a",
+        "salinity_mol_l": 0.55,
+        "point_order": 5,
+        "delta_plotted_flux": -0.17776
+      }
     ]
   },
   "repeat_csv_sha256": "061efb26430c6f803a1a7137b45247472a411702a51da4928a0eb09774e6b4f5",
-  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation"
+  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation",
+  "publisher_pdf_text_layer": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545101/pdf/",
+    "access": "searchable text layer retrieved through web source",
+    "printed_page": 6,
+    "figure_3_axis_labels": {
+      "x": "Average feed bulk temperature T_b1 [K]",
+      "x_tick_values_K": [
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "y": "Water mass flux J_m × 10^3 [kg/m^2 s]",
+      "y_tick_values": [
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5
+      ]
+    },
+    "limitations": [
+      "PDF page rasterization failed; this is text-layer verification only.",
+      "Printed tick values and multiplier notation do not verify the pixel-centre coordinates in the archived publisher raster.",
+      "Do not convert plotted flux to SI until the multiplier convention is independently checked against the underlying primary 1999 source."
+    ]
+  }
 }
