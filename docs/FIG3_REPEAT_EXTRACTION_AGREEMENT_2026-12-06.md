@@ -8,7 +8,7 @@
 
 A second extraction was generated from the archived 685 × 1,567 publisher-hosted Figure 3 raster using OpenCV colour segmentation and connected-component centroids. The repeat CSV was generated before loading or consulting the earlier manual first-pass CSV.
 
-This is a separate image-processing pass on the **same raster**. It is not a fresh render of the publisher PDF and not a second human operator. The publisher PDF was retrievable as a text-layer PDF, but the available PDF page-rendering path failed in this session. The PDF-render requirement therefore remains open.
+This is a separate image-processing pass on the **same raster**. It is not a fresh render of the publisher PDF and not a second human operator. The publisher PDF was retrievable as a text-layer PDF, but the available PDF page-rendering path failed in this session. The PDF-render requirement therefore remains open. The searchable text layer independently confirms the printed Figure 3 axes: average feed bulk temperature from 290 to 330 K at 10 K intervals, and plotted water mass flux from 0.5 to 3.5 at 0.5 intervals, labelled `J_m × 10³ [kg/m² s]` (publisher PDF, printed page 6; [PDF](https://pmc.ncbi.nlm.nih.gov/articles/PMC7545101/pdf/)). This confirms the printed tick values and multiplier notation, not the pixel-centre locations or the downstream SI conversion.
 
 ## Outputs
 
