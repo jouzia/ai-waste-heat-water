@@ -9,6 +9,7 @@ one local, steady membrane element, not a complete axial DCMD module.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 
 from .wyon_2025_fluid_properties import (
     WyonChannelTransfer,
@@ -68,10 +69,18 @@ def solve_wyon_coupled_channel_surface(
     mean-pore salinity with the supplied bulk Reference Salinity. This is an
     explicit sensitivity assumption, not a concentration-polarization model.
     """
-    if temperature_tolerance_c <= 0:
-        raise ValueError("temperature_tolerance_c must be positive")
-    if not 0.0 < relaxation <= 1.0:
-        raise ValueError("relaxation must be in (0, 1]")
+    if isinstance(temperature_tolerance_c, bool) or not isinstance(
+        temperature_tolerance_c, (int, float)
+    ):
+        raise TypeError("temperature_tolerance_c must be a finite positive number")
+    if not isfinite(temperature_tolerance_c) or temperature_tolerance_c <= 0:
+        raise ValueError("temperature_tolerance_c must be finite and positive")
+    if isinstance(relaxation, bool) or not isinstance(relaxation, (int, float)):
+        raise TypeError("relaxation must be a finite number in (0, 1]")
+    if not isfinite(relaxation) or not 0.0 < relaxation <= 1.0:
+        raise ValueError("relaxation must be finite and in (0, 1]")
+    if isinstance(max_iterations, bool) or not isinstance(max_iterations, int):
+        raise TypeError("max_iterations must be a positive integer")
     if max_iterations <= 0:
         raise ValueError("max_iterations must be positive")
 
