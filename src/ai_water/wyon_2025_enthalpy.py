@@ -100,6 +100,8 @@ def wyon_temperature_from_specific_enthalpy_c(
         raise ValueError("temperature bounds must satisfy 0 <= lower < upper <= 100 C")
     if not isfinite(temperature_tolerance_c) or temperature_tolerance_c <= 0.0:
         raise ValueError("temperature_tolerance_c must be finite and positive")
+    if isinstance(max_iterations, bool) or not isinstance(max_iterations, int):
+        raise TypeError("max_iterations must be a positive integer")
     if max_iterations <= 0:
         raise ValueError("max_iterations must be positive")
 
