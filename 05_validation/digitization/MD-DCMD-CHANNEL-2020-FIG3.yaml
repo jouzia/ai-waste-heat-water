@@ -1,9 +1,9 @@
 source_id: MD-DCMD-CHANNEL-2020
 figure: "Figure 3"
-status: secondary_source_image_retrieved_independent_first_pass_provisional_repeat_pending
+status: secondary_source_image_retrieved_repeat_extraction_complete_pdf_render_pending_adjudication_pending
 license: "CC BY 4.0 for the Keshavarzzadeh article; experimental observations trace to Martínez-Díez and Vázquez-González (1999)"
 source_image_url: "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41598-020-73964-7/MediaObjects/41598_2020_73964_Fig3_HTML.png"
-image_source_note: "Publisher-hosted Figure 3 raster retrieved and checksum-verified on 2026-12-06 through the repository's manual GitHub Actions workflow. A separate provisional 40-marker extraction is archived; a fresh PDF render, blinded repeat, and adjudication remain pending."
+image_source_note: "Publisher-hosted Figure 3 raster retrieved and checksum-verified on 2026-12-06. A provisional manual first pass and a separate OpenCV image-processing repeat on the same raster are archived. The repeat is not a fresh PDF render or a second human operator; PDF rendering and adjudication remain pending."
 retrieval_2026_12_06:
   workflow_run_id: 47641064569
   workflow_run_url: "https://github.com/jouzia/ai-waste-heat-water/actions/runs/47641064569"
@@ -58,7 +58,26 @@ independent_first_pass:
   metadata: "05_validation/digitization/MD-DCMD-CHANNEL-2020-FIG3_independent_first_pass.yaml"
   report: "docs/FIG3_INDEPENDENT_DIGITIZATION_FIRST_PASS_2026-12-06.md"
   point_count: 40
-  status: provisional_not_adjudicated_repeat_pending
+  status: provisional_not_adjudicated
+  scientific_use: prohibited_for_fitting_scoring_or_validation
+repeat_extraction_2026_12_06:
+  file: "04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_extraction.csv"
+  metadata: "05_validation/digitization/MD-DCMD-CHANNEL-2020-FIG3_repeat_extraction.json"
+  agreement_summary: "04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_agreement_summary.csv"
+  report: "docs/FIG3_REPEAT_EXTRACTION_AGREEMENT_2026-12-06.md"
+  point_count: 40
+  method: "OpenCV HSV colour segmentation and connected-component centroids"
+  source_raster_sha256: "6fcc9f6d0bea5130ddda610fd590bfd372b302bb40cdb4be42be37f2eb7b3abc"
+  repeat_csv_sha256: "061efb26430c6f803a1a7137b45247472a411702a51da4928a0eb09774e6b4f5"
+  max_abs_temperature_difference_k: 0.33586
+  max_abs_plotted_flux_difference: 0.02665
+  threshold_exceedances: 0
+  limitations:
+    - "Same raster as first pass; not a fresh PDF render or independent human operator."
+    - "Panel 3a low-temperature 0.55 M and 1.15 M marker assignment remains ambiguous."
+    - "Axis calibration residuals have not yet been quantified."
+    - "Flux-axis multiplier remains unverified."
+  status: provisional_same_raster_repeat_pdf_render_pending_adjudication_pending
   scientific_use: prohibited_for_fitting_scoring_or_validation
 retrieval_audit_2026_10_13:
   status: historical_failures_resolved_by_manual_retrieval_2026_12_06
@@ -66,4 +85,4 @@ retrieval_audit_2026_10_13:
   observed_failures:
     - "Springer media endpoint returned text/html rather than image bytes to the automated runner."
     - "The PMC /bin/ image path returned HTTP 404; the Europe PMC image path returned HTTP 403."
-  policy: "Do not invent or manually approximate pixel coordinates. Keep observations empty until an actual source image is retrieved and archived with checksum."
+  policy: "Do not invent or manually approximate pixel coordinates. Keep observations empty until an actual source image is retrieved and checksum-verified."
