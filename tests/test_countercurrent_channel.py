@@ -160,3 +160,48 @@ def test_countercurrent_cell_interface_energy_balances_close():
         rel=1e-7,
         abs=1e-9,
     )
+
+
+@pytest.mark.parametrize(
+    ("overrides", "exception", "message"),
+    [
+        ({"latent_heat_kwh_th_per_kg": 0.0}, ValueError, "latent heat must be positive"),
+        ({"latent_heat_kwh_th_per_kg": -0.1}, ValueError, "latent heat must be positive"),
+        ({"cells": 2.5}, TypeError, "cells must be a positive integer"),
+        ({"cells": True}, TypeError, "cells must be a positive integer"),
+    ],
+)
+def test_direct_countercurrent_solver_validates_latent_heat_and_cell_type(
+    overrides, exception, message
+):
+    with pytest.raises(exception, match=message):
+        simulate_countercurrent_dcmd_channel(
+            config=replace(_config(), **overrides),
+            feed_in_temperature_c=60.0,
+            permeate_in_temperature_c=25.0,
+        )
+
+
+@pytest.mark.parametrize(
+    ("feed_temperature", "permeate_temperature"),
+    [(float("nan"), 25.0), (60.0, float("inf"))],
+)
+def test_direct_countercurrent_solver_rejects_non_finite_inlet_temperatures(
+    feed_temperature, permeate_temperature
+):
+    with pytest.raises(ValueError, match="inlet temperatures must be finite"):
+        simulate_countercurrent_dcmd_channel(
+            config=_config(),
+            feed_in_temperature_c=feed_temperature,
+            permeate_in_temperature_c=permeate_temperature,
+        )
+
+
+def test_direct_countercurrent_solver_requires_integer_iteration_limit():
+    with pytest.raises(TypeError, match="iteration limit must be a positive integer"):
+        simulate_countercurrent_dcmd_channel(
+            config=_config(),
+            feed_in_temperature_c=60.0,
+            permeate_in_temperature_c=25.0,
+            max_iterations=2.5,
+        )
