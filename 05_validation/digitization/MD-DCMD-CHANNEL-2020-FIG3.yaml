@@ -63,21 +63,38 @@ independent_first_pass:
 repeat_extraction_2026_12_06:
   file: "04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_extraction.csv"
   metadata: "05_validation/digitization/MD-DCMD-CHANNEL-2020-FIG3_repeat_extraction.json"
-  agreement_summary: "04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_agreement_summary.csv"
+  first_pass_agreement_summary: "04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_repeat_agreement_summary.csv"
+  review_pass_agreement_summary: "04_experiments/literature_benchmarks/MD-DCMD-CHANNEL-2020-FIG3_review_pass_agreement_summary.csv"
   report: "docs/FIG3_REPEAT_EXTRACTION_AGREEMENT_2026-12-06.md"
+  script: "scripts/repeat_digitize_keshavarzzadeh_fig3.py"
   point_count: 40
   method: "OpenCV HSV colour segmentation and connected-component centroids"
   source_raster_sha256: "6fcc9f6d0bea5130ddda610fd590bfd372b302bb40cdb4be42be37f2eb7b3abc"
   repeat_csv_sha256: "061efb26430c6f803a1a7137b45247472a411702a51da4928a0eb09774e6b4f5"
-  max_abs_temperature_difference_k: 0.33586
-  max_abs_plotted_flux_difference: 0.02665
-  threshold_exceedances: 0
+  comparison_with_manual_first_pass:
+    max_abs_temperature_difference_k: 0.33586
+    max_abs_plotted_flux_difference: 0.02665
+    threshold_exceedances: 0
+  comparison_with_older_review_pass:
+    max_abs_temperature_difference_k: 0.59015
+    max_abs_plotted_flux_difference: 0.18047
+    threshold_exceedances: 2
+    flagged_points:
+      - panel: "3a"
+        salinity_mol_l: 0.0
+        point_order: 5
+        delta_plotted_flux: -0.18047
+      - panel: "3a"
+        salinity_mol_l: 0.55
+        point_order: 5
+        delta_plotted_flux: -0.17776
   limitations:
     - "Same raster as first pass; not a fresh PDF render or independent human operator."
     - "Panel 3a low-temperature 0.55 M and 1.15 M marker assignment remains ambiguous."
+    - "Panel 3a high-temperature 0 M and 0.55 M flux differences against the older review pass exceed the predeclared review threshold."
     - "Axis calibration residuals have not yet been quantified."
     - "Flux-axis multiplier remains unverified."
-  status: provisional_same_raster_repeat_pdf_render_pending_adjudication_pending
+  status: provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending
   scientific_use: prohibited_for_fitting_scoring_or_validation
 retrieval_audit_2026_10_13:
   status: historical_failures_resolved_by_manual_retrieval_2026_12_06
