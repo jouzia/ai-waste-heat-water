@@ -51,5 +51,21 @@
     ]
   },
   "repeat_csv_sha256": "061efb26430c6f803a1a7137b45247472a411702a51da4928a0eb09774e6b4f5",
-  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation"
+  "status": "provisional_same_raster_repeat_pdf_render_pending_visual_adjudication_pending_not_for_fitting_scoring_or_validation",
+  "publisher_pdf_text_layer": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545101/pdf/",
+    "access": "searchable text layer retrieved through web source",
+    "printed_page": 6,
+    "figure_3_axis_labels": {
+      "x": "Average feed bulk temperature T_b1 [K]",
+      "x_tick_values_K": [290, 300, 310, 320, 330],
+      "y": "Water mass flux J_m × 10^3 [kg/m^2 s]",
+      "y_tick_values": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
+    },
+    "limitations": [
+      "PDF page rasterization failed; this is text-layer verification only.",
+      "Printed tick values and multiplier notation do not verify the pixel-centre coordinates in the archived publisher raster.",
+      "Do not convert plotted flux to SI until the multiplier convention is independently checked against the underlying primary 1999 source."
+    ]
+  }
 }
