@@ -40,7 +40,7 @@ x_axis:
   variable: average_feed_bulk_temperature_k
   definition: "average of feed inlet and outlet bulk temperature; source Figure 3 reports K"
 y_axis:
-  variable: water_mass_flux_kg_m2_h
+  variable: plotted_mass_flux_10e3_kg_m2_s
   source_display_scaling: "figure y-axis is J_m × 10^3 kg/m²/s; conversion to kg/m²/h remains withheld in the provisional extraction until the axis convention is independently checked"
 extraction_rules:
   - "extract markers only"
