@@ -253,7 +253,7 @@ def simulate_countercurrent_dcmd_channel(*, config: ChannelConfig, feed_in_tempe
                     else seawater_water_activity(tfm, interface_salinity) if interface_salinity > 0 else 1.0,
                 ),
                 vapor_pressure_driving_force_bar(
-                    feed_profile[i], permeate_profile[i + 1],
+                    feed_profile[i], 0.5 * (permeate_profile[i] + permeate_profile[i + 1]),
                     config.water_activity_override
                     if config.water_activity_override is not None
                     else seawater_water_activity(feed_profile[i], salinity) if salinity > 0 else 1.0,
