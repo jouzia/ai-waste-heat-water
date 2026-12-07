@@ -18,7 +18,11 @@ from math import isfinite
 from typing import Literal
 
 from .channel_enthalpy import advance_wyon_stream_enthalpy
-from .channel_transport import concentration_polarization_coefficient, interface_salinity_g_kg
+from .channel_transport import (
+    concentration_polarization_coefficient,
+    interface_salinity_g_kg,
+    vapor_pressure_polarization_factor,
+)
 from .md import seawater_water_activity, vapor_pressure_driving_force_bar
 
 
@@ -59,6 +63,7 @@ class ChannelCellResult:
     feed_salinity_g_kg: float
     interface_salinity_g_kg: float
     concentration_polarization_coefficient: float
+    vapor_pressure_polarization_factor: float | None
     flux_kg_m2_h: float
     product_water_kg: float
     feed_heat_kw: float
@@ -298,6 +303,20 @@ def simulate_dcmd_channel(
                 cpc = 1.0
                 interface_salinity = feed_salinity
 
+            interface_activity = (
+                config.water_activity_override
+                if config.water_activity_override is not None
+                else seawater_water_activity(tfm, interface_salinity) if interface_salinity > 0 else 1.0
+            )
+            bulk_activity = (
+                config.water_activity_override
+                if config.water_activity_override is not None
+                else seawater_water_activity(feed_temperature, feed_salinity) if feed_salinity > 0 else 1.0
+            )
+            interface_dp = vapor_pressure_driving_force_bar(tfm, tpm, interface_activity)
+            bulk_dp = vapor_pressure_driving_force_bar(feed_temperature, permeate_temperature, bulk_activity)
+            pressure_polarization = vapor_pressure_polarization_factor(interface_dp, bulk_dp)
+
             product_rate = flux * cell_area
             product_kg = product_rate * config.duration_h
             q_feed_w = config.feed_heat_transfer_coefficient_w_m2_k * (feed_temperature - tfm) * cell_area
@@ -367,6 +386,7 @@ def simulate_dcmd_channel(
                     feed_salinity_g_kg=feed_salinity,
                     interface_salinity_g_kg=interface_salinity,
                     concentration_polarization_coefficient=cpc,
+                    vapor_pressure_polarization_factor=pressure_polarization,
                     flux_kg_m2_h=flux,
                     product_water_kg=product_kg,
                     feed_heat_kw=q_feed_w / 1000.0,

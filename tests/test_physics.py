@@ -14,6 +14,7 @@ from ai_water.channel_transport import (
     keshavarzzadeh_nusselt,
     mass_transfer_coefficient,
     tpc_from_interfaces,
+    vapor_pressure_polarization_factor,
     watertap_nusselt,
 )
 from ai_water.engine import simulate
@@ -65,6 +66,15 @@ def test_activity_reduces_vapor_pressure_driving_force():
     pure = vapor_pressure_driving_force_bar(60, 30, 1.0)
     saline = vapor_pressure_driving_force_bar(60, 30, 0.9)
     assert saline < pure
+
+
+def test_vapor_pressure_polarization_factor_is_a_driving_force_ratio():
+    assert vapor_pressure_polarization_factor(0.4, 0.8) == pytest.approx(0.5)
+    assert vapor_pressure_polarization_factor(0.4, 0.0) is None
+    with pytest.raises(ValueError, match="finite"):
+        vapor_pressure_polarization_factor(float("nan"), 1.0)
+    with pytest.raises(ValueError, match="non-negative"):
+        vapor_pressure_polarization_factor(-0.1, 1.0)
 
 
 def test_flux_scales_with_permeance():
@@ -186,6 +196,8 @@ def test_one_dimensional_dcmd_channel_resolves_interface_temperatures_and_axial_
     assert result.conductive_heat_leak_kwh_th > 0
     assert all(c.feed_interface_temperature_c < c.feed_bulk_temperature_c for c in result.cells)
     assert all(c.permeate_interface_temperature_c > c.permeate_bulk_temperature_c for c in result.cells)
+    assert all(c.vapor_pressure_polarization_factor is not None for c in result.cells)
+    assert all(0 < c.vapor_pressure_polarization_factor <= 1 for c in result.cells)
 
 
 def test_one_dimensional_channel_concentrates_saline_feed():
@@ -321,6 +333,7 @@ def test_counter_current_channel_uses_opposite_stream_boundary_direction():
     # In counter-current flow, the permeate enters at the feed outlet side,
     # so its bulk temperature decreases when indexed in the feed-flow direction.
     assert result.cells[0].permeate_bulk_temperature_c > result.cells[-1].permeate_bulk_temperature_c
+    assert all(c.vapor_pressure_polarization_factor is not None for c in result.cells)
 
 
 def test_heat_exergy_reflects_source_temperature_quality():

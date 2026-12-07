@@ -15,6 +15,7 @@
 | feed_salinity_g_kg | g kg^-1 | inlet feed salinity | scenario/literature input |
 | water_activity | 0–1 | explicit feed-water activity override | literature/property model |
 | temperature_polarization_coefficient | 0–1 | reduced-order interface-temperature parameter | literature/model input |
+| vapor_pressure_polarization_factor | dimensionless | per-cell ratio of interface to bulk vapour-pressure driving force; null when the bulk driving force is zero | channel-model diagnostic |
 | latent_heat_kwh_th_per_kg | kWh_th kg^-1 | latent vaporization duty | property/input |
 | membrane_thermal_conductivity_w_m_k | W m^-1 K^-1 | membrane thermal conductivity | membrane-specific input |
 | membrane_thickness_m | m | membrane thickness | membrane-specific input |

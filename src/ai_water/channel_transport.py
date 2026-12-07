@@ -132,6 +132,25 @@ def interface_salinity_g_kg(
     return bulk_salinity_g_kg * cpc
 
 
+def vapor_pressure_polarization_factor(
+    interface_driving_force_bar: float,
+    bulk_driving_force_bar: float,
+) -> float | None:
+    """Return f = delta-p_interface / delta-p_bulk.
+
+    A zero bulk driving force makes the ratio undefined; return None rather
+    than inventing, clamping, or silently substituting a diagnostic value.
+    Both driving forces must be finite and non-negative.
+    """
+    if not math.isfinite(interface_driving_force_bar) or not math.isfinite(bulk_driving_force_bar):
+        raise ValueError("vapour-pressure driving forces must be finite")
+    if interface_driving_force_bar < 0 or bulk_driving_force_bar < 0:
+        raise ValueError("vapour-pressure driving forces must be non-negative")
+    if bulk_driving_force_bar == 0:
+        return None
+    return interface_driving_force_bar / bulk_driving_force_bar
+
+
 def tpc_from_interfaces(
     feed_bulk_c: float,
     permeate_bulk_c: float,
