@@ -9,8 +9,12 @@ existing co-current implementation remains backward compatible.
 from math import isfinite
 
 from .channel_enthalpy import advance_wyon_stream_enthalpy
-from .channel_transport import concentration_polarization_coefficient, interface_salinity_g_kg
-from .md import seawater_water_activity
+from .channel_transport import (
+    concentration_polarization_coefficient,
+    interface_salinity_g_kg,
+    vapor_pressure_polarization_factor,
+)
+from .md import seawater_water_activity, vapor_pressure_driving_force_bar
 from .md_channel import ChannelCellResult, ChannelConfig, ChannelResult, _cell_interfaces
 
 
@@ -241,6 +245,20 @@ def simulate_countercurrent_dcmd_channel(*, config: ChannelConfig, feed_in_tempe
             feed_salinity_g_kg=salinity,
             interface_salinity_g_kg=interface_salinity,
             concentration_polarization_coefficient=cpc,
+            vapor_pressure_polarization_factor=vapor_pressure_polarization_factor(
+                vapor_pressure_driving_force_bar(
+                    tfm, tpm,
+                    config.water_activity_override
+                    if config.water_activity_override is not None
+                    else seawater_water_activity(tfm, interface_salinity) if interface_salinity > 0 else 1.0,
+                ),
+                vapor_pressure_driving_force_bar(
+                    feed_profile[i], permeate_profile[i + 1],
+                    config.water_activity_override
+                    if config.water_activity_override is not None
+                    else seawater_water_activity(feed_profile[i], salinity) if salinity > 0 else 1.0,
+                ),
+            ),
             flux_kg_m2_h=flux,
             product_water_kg=product_kg,
             feed_heat_kw=q_w / 1000.0,
