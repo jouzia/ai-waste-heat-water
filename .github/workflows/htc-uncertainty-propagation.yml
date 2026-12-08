@@ -32,7 +32,8 @@ permissions:
 jobs:
   htc-uncertainty:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # The 600-scenario grid exceeded the previous 40-minute job limit.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
