@@ -20,6 +20,13 @@ feed_concentrations_m: [0.0, 0.55, 1.15, 1.67]
 experimental_controls:
   temperatures: "Bulk inlet/outlet temperatures maintained within +/-0.1 C"
   recirculation_rate_stability: "Oscillations below 1 percent"
+cp_evidence:
+  accessible_source_status: publisher_preview_and_indexed_article_text
+  polarization_quantities: calculated
+  direct_membrane_interface_salinity_measurement: not_established_from_accessible_source
+  experimental_cp_validation: not_established
+  natural_seawater_applicability: not_established_aqueous_salt_system
+  numerical_cp_point_extraction: blocked_by_full_text_and_figure_access
 validation_policy:
   use_only_observed_markers: true
   parameter_fitting_before_first_run: false
