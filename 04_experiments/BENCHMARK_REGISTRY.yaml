@@ -103,9 +103,10 @@ cases:
     citation: "Ameen et al. (2020), Water 12(6), 1575"
     doi_or_stable_identifier: "10.3390/w12061575"
     configuration: "flat-sheet DCMD; synthetic aqueous NaCl"
-    extraction_status: "53 provisional visual flux readings from Figures 4, 6, and 8 exist in the Kaggle working dataset; source CSV is not yet committed to this repository"
+    extraction_status: "53 provisional visual flux readings from Figures 4, 6, and 8 are present in the working dataset; digitization and uncertainty audit committed; full observation CSV remains pending repository transfer"
     validation_status: candidate
     benchmark_file: null
+    source_audit: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
     claim_status: "Overall DCMD flux comparison candidate only. The original first-pass values are preserved; second-pass visual readings are recorded; three Figure 4 discrepancies were reviewed provisionally. Error bars are visible but their statistical definition and numerical endpoints are not established. The current extraction contains no direct membrane-interface salinity measurement and cannot validate CP. No fitting or production solver change is authorized."
 
 validation_split_policy:
