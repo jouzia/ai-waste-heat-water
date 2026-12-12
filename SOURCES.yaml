@@ -53,10 +53,11 @@ sources:
       - "primary experimental geometry and membrane specification"
       - "experimental measurement stability and replication information"
       - "primary experimental source cited in Keshavarzzadeh (2020) validation paragraph; Figure 3 caption instead cites unrelated reference 25, so plotted-marker provenance remains unresolved"
+      - "publisher-preview evidence on calculated concentration-polarization results; direct membrane-interface salinity measurement is not established from the accessible source"
     doi: "10.1016/S0376-7388(98)00349-4"
     url: "https://doi.org/10.1016/S0376-7388(98)00349-4"
-    status: "primary-source-text-indexed; original figure and raw observations not retrieved; source reconstruction and validation remain blocked"
-    access_date: "2026-11-27"
+    status: "primary experimental source; publisher preview supports membrane/module geometry and stability/replication details; full numerical figures and raw observations remain inaccessible; polarization quantities are calculated in the accessible account, not established as direct interface-salinity measurements; quantitative reconstruction and validation remain blocked"
+    access_date: "2026-12-12"
 
 
 
@@ -132,8 +133,12 @@ sources:
     used_for:
       - "CPC exponential boundary-layer model"
       - "Sherwood-based mass-transfer coefficient"
+      - "provisional visual extraction of 53 permeate-flux observations from Figures 4, 6, and 8; overall DCMD comparison candidates only"
+      - "source-specific caution: plotted error bars are visible but their statistical definition is not established; no direct membrane-interface salinity measurement is recorded in the current extraction"
+    doi: "10.3390/w12061575"
     url: "https://www.mdpi.com/2073-4441/12/6/1575"
-    status: "method-reference"
+    status: "method-reference and provisional experimental-data candidate; 53 visual readings currently exist in the Kaggle working dataset, not yet committed to this repository; second-pass readings and three reviewed Figure 4 points are recorded; original values are preserved; digitization and experimental uncertainty are not quantified; no direct CP validation or parameter fitting; synthetic NaCl data only"
+    access_date: "2026-12-12"
 
   - id: MD-TRANSPORT-REVIEW-2023
     title: "Review and Analysis of Heat Transfer in Spacer-Filled Channels of Membrane Distillation Systems"
