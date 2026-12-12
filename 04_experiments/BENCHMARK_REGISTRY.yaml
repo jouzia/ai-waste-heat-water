@@ -99,6 +99,15 @@ cases:
     license_status: "Institutional research portal reports CC BY 4.0; verify against final publisher record before reuse."
     claim_status: "Adjacent benchmark for MD-level heat recovery and model-form comparison; not direct validation of data-center heat availability or net-water accounting. Extract exact conditions and observations before quantitative use."
 
+  - source_id: MD-CPC-2020-DCMD
+    citation: "Ameen et al. (2020), Water 12(6), 1575"
+    doi_or_stable_identifier: "10.3390/w12061575"
+    configuration: "flat-sheet DCMD; synthetic aqueous NaCl"
+    extraction_status: "53 provisional visual flux readings from Figures 4, 6, and 8 exist in the Kaggle working dataset; source CSV is not yet committed to this repository"
+    validation_status: candidate
+    benchmark_file: null
+    claim_status: "Overall DCMD flux comparison candidate only. The original first-pass values are preserved; second-pass visual readings are recorded; three Figure 4 discrepancies were reviewed provisionally. Error bars are visible but their statistical definition and numerical endpoints are not established. The current extraction contains no direct membrane-interface salinity measurement and cannot validate CP. No fitting or production solver change is authorized."
+
 validation_split_policy:
   development: "Cases used to select or fit model parameters."
   held_out: "Cases locked before final model selection and never used for fitting."
