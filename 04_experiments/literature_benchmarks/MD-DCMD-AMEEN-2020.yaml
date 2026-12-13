@@ -25,6 +25,8 @@ dataset:
   csv_transfer_status: committed_and_fetch_verified
 digitization_audit:
   file: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
+  operating_conditions_crosswalk: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_operating_conditions_crosswalk.md"
+  operating_conditions_crosswalk_status: consistent_with_paper_sections_3_1_to_4_3
   second_pass_reading_agreement:
     figure_4:
       points: 20
@@ -46,18 +48,19 @@ experimental_uncertainty:
   instrument_accuracy_reported: false
   numerical_error_bars_reported: false
   digitization_uncertainty_quantified: false
-  figure_6_error_bar_meaning: unspecified
-  figure_6_error_bar_endpoints_digitized: false
+  visible_error_bars_in_figures: [4, 6, 8]
+  error_bar_meaning_all_figures: unspecified
+  error_bar_endpoints_digitized: false
   quantitative_uncertainty_interval_assigned: false
 validation:
   status: candidate
-  permitted_use: "Provisional overall DCMD flux comparison only, after CSV transfer and source-condition crosswalk."
+  permitted_use: "Provisional overall DCMD flux comparison only; independent-variable metadata crosswalked against the paper, but flux values remain visual estimates."
   natural_seawater_validation: false
   direct_feed_side_membrane_interface_salinity_measurement: false
   independent_concentration_polarization_validation: false
   quantitative_independent_validation_approved: false
   parameter_fitting_approved: false
-  weighted_fitting_from_visible_figure_6_whiskers_approved: false
+  weighted_fitting_from_visible_error_bars_approved: false
   salt_diffusivity_or_sherwood_or_cp_closure_fitting_approved: false
   production_solver_changes_authorized: false
   restrictions:
