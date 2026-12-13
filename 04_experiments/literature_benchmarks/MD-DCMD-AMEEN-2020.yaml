@@ -28,6 +28,15 @@ dataset:
 digitization_audit:
   file: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
   operating_conditions_crosswalk: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_operating_conditions_crosswalk.md"
+  comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_comparison_readiness.md"
+  comparison_readiness:
+    observations_total: 53
+    quantitative_model_comparison_ready: 0
+    quantitative_model_comparison_blocked: 53
+    qualitative_trend_evidence_figures: [4, 6, 8]
+    reason: "Numerical permeate-side boundary conditions and channel geometry are not reported; additional model-specific transport inputs are unavailable or not source-matched."
+    model_runs_performed: false
+    parameter_fitting_approved: false
   operating_conditions_crosswalk_status: consistent_with_paper_sections_3_1_to_4_3
   source_condition_completeness: incomplete_permeate_side_numeric_conditions_and_channel_geometry_not_reported
   second_pass_reading_agreement:
