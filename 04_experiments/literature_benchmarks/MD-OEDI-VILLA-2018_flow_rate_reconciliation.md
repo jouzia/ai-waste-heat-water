@@ -27,8 +27,8 @@ Across the 631 extracted time-series records:
 
 | Raw time-series column | Finite records | Sign / value summary | Treatment |
 |---|---:|---|---|
-| MD Feed Flowrate (High) [LPM] | 631 | All negative; median -0.603429 LPM; range -0.611687 to -0.596159 | Preserve signed raw values. A consistent negative sign may encode direction, but the workbook does not document the sign convention. Magnitude is not equal to the static 1.0 LPM declaration. |
-| MD Distillate Flowrate (High) [LPM] | 631 | All positive; median +0.424809 LPM; range +0.407957 to +0.430598 | Preserve raw values. The magnitude is not equal to the static 1.0 LPM declaration. |
+| MD Feed Flowrate (High) [LPM] | 631 | All negative; median -0.603429 LPM (absolute median 0.603429 LPM, 39.66% below the static 1.0 LPM value); range -0.611687 to -0.596159 | Preserve signed raw values. A consistent negative sign may encode direction, but the workbook does not document the sign convention. Magnitude is not equal to the static 1.0 LPM declaration. |
+| MD Distillate Flowrate (High) [LPM] | 631 | All positive; median +0.424809 LPM (57.52% below the static 1.0 LPM value); range +0.407957 to +0.430598 | Preserve raw values. The magnitude is not equal to the static 1.0 LPM declaration. |
 | MD Feed Flowrate (Low) [LPM] | 0 finite; 631 `Inf` | Non-finite throughout | Unusable as a numerical flow series. Preserve `Inf`; do not replace it. |
 | MD Distillate Flowrate (Low) [LPM] | 0 finite; 631 `Inf` | Non-finite throughout | Unusable as a numerical flow series. Preserve `Inf`; do not replace it. |
 | MD Heating Flowrate [LPM] | 631 | Median +1.256305 LPM; all positive | Separate heating-loop channel; do not substitute for membrane feed flow. |
