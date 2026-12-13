@@ -106,7 +106,8 @@ comparison_readiness:
   quantitative_model_comparison_ready: false
   blocking_items:
     - "Workbook declares 1.0 LPM for both process streams in all 12 static calculation blocks, but high-range time-series sensor magnitudes conflict and low-range channels are Inf; sign/calibration convention is undocumented."
-    - "Exact 3M effective membrane thermal conductivity and water-vapour permeance are not measured in the workbook; PP literature correlations support only model-dependent conductivity estimates."\n    - "The 0.59 µm pore value is labelled mean pore radius in the workbook but bubble-point pore diameter in the related GRC manufacturer-property table; its definition is unresolved."
+    - "Exact 3M effective membrane thermal conductivity and water-vapour permeance are not measured in the workbook; PP literature correlations support only model-dependent conductivity estimates."
+    - "The workbook mislabels 0.59 µm as mean pore radius; Turchi et al. (2017) Table 4 and Tilton & DeCaluwe (2018) Table 2 identify it as bubble-point pore diameter. Mean pore radius and pore-size distribution remain unavailable."
     - "Current model water-activity treatment must be made compatible with the 4 g/L NaCl feed."
   parameter_fitting_approved: false
 validation_use:
