@@ -134,3 +134,39 @@ A stronger direct implementation candidate was located during final source check
 Partanen, Partanen & Vahteristo (2017), DOI 10.1021/acs.jced.7b00091, is an additional traceable NaCl parameterization over 0–80 °C and is specifically framed for dilute solutions; the authors report agreement with experimental data at least up to 0.2 mol/kg. The Villa estimated initial molality (~0.0687 mol/kg) lies within that dilute range.
 
 **Updated implementation recommendation:** use the 2020 Partanen parameterization as the primary NaCl activity/ osmotic-coefficient source, and the 2017 dilute parameterization as a cross-check. Retain Pitzer, Peiper & Busey (1984) as the broad-range thermodynamic foundation. The DOE table-scaled values above remain approximate cross-checks only; they are not the final property values to hard-code. Obtain the full parameter equations/coefficients from the paper and supporting information before implementation. No solver or property code was modified.
+
+
+## 8. Calculated Partanen & Partanen (2020) activity values for all Villa hot-feed setpoints
+
+The full open-access Partanen & Partanen (2020) article was inspected. It provides the exact extended-Hückel equations and temperature-dependent coefficients needed for the Villa hot-feed range. For NaCl, (I_m=m), (|z_+z_-|=1), (B=1.4), and:
+
+[
+b_1=0.0077+3.1853\times10^{-3}\Delta T-25.17\times10^{-6}(\Delta T)^2
+]
+
+[
+b_2=0.01328-364.7\times10^{-6}\Delta T+2.7\times10^{-6}(\Delta T)^2
+]
+
+where (Delta T=T-273.15\,K), expressed numerically in kelvin (equivalently Celsius degrees relative to 0 °C). The temperature-specific Debye–Hückel parameter (alpha) is taken from the article's Table 1. The osmotic coefficient is evaluated from its Equation (2), then water activity from Equation (3):
+
+[
+\ln a_w=-2mM_w\phi
+]
+
+Using the provisional initial molality (m=0.06872\,\mathrm{mol\,kg^{-1}}), (M_w=0.018015\,\mathrm{kg\,mol^{-1}}), and the article's published (alpha), (b_1), and (b_2) values gives:
+
+| Hot-feed temperature | Osmotic coefficient (phi) | Calculated (a_w) |
+|---:|---:|---:|
+| 40 °C | 0.937771 | 0.99768079 |
+| 45 °C | 0.937308 | 0.99768193 |
+| 50 °C | 0.936781 | 0.99768324 |
+| 55 °C | 0.936178 | 0.99768472 |
+| 60 °C | 0.935511 | 0.99768637 |
+| 65 °C | 0.934779 | 0.99768818 |
+
+These are model-calculated thermodynamic values from the published parameterization, not direct measurements of the Villa feed. Their precision is conditional on the provisional 1 kg/L density conversion. The initial molality should be recomputed if a source-supported NaCl-solution density is obtained.
+
+The current Keshavarzzadeh-style fixed override (0.99813083) is higher by 0.000443–0.000450 across these six hot-side temperatures. It therefore predicts a smaller water-activity depression by approximately **19.1–19.4%** relative to the Partanen values. This comparison concerns only the saline-side activity multiplier; it is not a flux error estimate, because flux also depends on interface temperature, permeance, membrane transport, and heat-transfer closure.
+
+**This is now the preferred initial bulk-feed activity calculation for Villa's six hot-side setpoints.** The next property step is to convert local axial feed salt/water mass inventories to molality and reevaluate the same equation per cell. That must remain separate from membrane-interface concentration polarization. No solver or production code has been changed.
