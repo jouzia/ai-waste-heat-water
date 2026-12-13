@@ -10,7 +10,7 @@ The 3M workbook provides manufacturer-attributed thickness (110 µm), membrane p
 
 A literature-supported polypropylene solid-polymer conductivity correlation is available. Combining it with the workbook porosity and a pore-gas conductivity model gives a **model-dependent effective membrane conductivity**, not a membrane-specific measurement. The repository's previous constant 0.0551 W m⁻¹ K⁻¹ is not supported as a representative effective conductivity over the Villa operating range: it came from a parallel mixing calculation using a constant PP solid conductivity of 0.22 W m⁻¹ K⁻¹ and a constant pore-gas value of 0.026 W m⁻¹ K⁻¹.
 
-The 0.59 µm pore value has a material source-definition conflict: the workbook labels it “Mean pore radius”, whereas the related NREL/CSM manufacturer-property table labels the same 0.59 µm figure as “Bubble Point Pore Diameter”. Radius and bubble-point diameter are not interchangeable. Therefore, a source-specific physical permeance cannot yet be established.
+The pore-value provenance is now clarified by an additional primary technical report: the U.S. Bureau of Reclamation / Colorado School of Mines report reproduces 3M's manufacturer specifications and explicitly defines 0.59 µm as the bubble-point pore diameter. The workbook's “Mean pore radius” label is inconsistent with the manufacturer definition. This resolves the label ambiguity, but does not make 0.59 µm a mean pore diameter or mean pore radius. It is a bubble-point maximum-pore metric and must not be inserted as a mean pore radius in a dusty-gas model without an explicit sensitivity assumption. A source-specific physical permeance is still not established.
 
 **Decision: membrane property inputs remain provisional; quantitative model comparison and parameter fitting remain blocked.** No production solver changes or new fitting were made.
 
@@ -25,11 +25,11 @@ The selected workbook's Specifications worksheet states:
 | Support | Not stated in workbook; related manufacturer-property table says no support | Related source |
 | Thickness | 110 µm | Manufacturer-attributed workbook value |
 | Membrane porosity | 85% | Listed, but marked “not used in calculation” |
-| Pore-related value | 0.59 µm | Workbook labels “Mean pore radius”; related GRC table labels “Bubble Point Pore Diameter” |
+| Pore-related value | 0.59 µm | Manufacturer definition confirmed as bubble-point pore diameter; not mean pore radius |
 | Membrane thermal conductivity | Not supplied | Unknown |
 | Membrane water-vapour permeance | Not supplied | Unknown |
 
-The related NREL/CSM GRC paper, *Desalination of Impaired Water Using Geothermal Energy* (Turchi et al., 2017), Table 4 reports the 3M 0.2-micron PP membrane as 110 µm thick and 85% porous, with 0.59 µm under “Nominal Pore Size”; its footnote 2 explicitly defines that column value as **Bubble Point Pore Diameter**. The workbook instead calls 0.59 µm “Mean pore radius”. The numerical equality does not resolve the definitional conflict.
+The related NREL/CSM GRC paper, *Desalination of Impaired Water Using Geothermal Energy* (Turchi et al., 2017), Table 4 reports the 3M 0.2-micron PP membrane as 110 µm thick and 85% porous, with 0.59 µm under “Nominal Pore Size”; its footnote 2 explicitly defines that column value as **Bubble Point Pore Diameter**. The workbook instead calls 0.59 µm “Mean pore radius”. Tilton & DeCaluwe (2018), U.S. Bureau of Reclamation DWPR Report 209, Table 2, independently repeats the manufacturer specification and explicitly labels 0.59 µm as bubble-point pore diameter. The workbook's “Mean pore radius” label should therefore be treated as a workbook labelling error; 0.59 µm is not a mean radius.
 
 The GRC paper describes separate membrane screening tests in a modified Sepa flow cell at 60/20 °C, equal 1.6 L/min stream flows, and 1 g/L NaCl; its Figure 2 reports the 3M 0.2-micron membrane at approximately 49.3 LMH and 52.5% thermal efficiency, based on three samples. These screening measurements are **not** the same experiment as the 2018 GDR 3M module workbook (4 g/L NaCl, 1 L/min nominal flows, 0.23088 m² area). They cannot be substituted as direct flux/permeance observations for the GDR module.
 
@@ -121,7 +121,7 @@ The existing `scripts/validate_gdr_3m.py` fits a reduced-order permeance to the 
 
 ## 5. Required next evidence
 
-1. Obtain a manufacturer document or independent characterisation for the exact 3M 0.2-micron PP membrane that defines whether 0.59 µm is a bubble-point diameter, mean diameter, or radius.
+1. Do not reinterpret the 0.59 µm bubble-point pore diameter as a mean pore radius. Obtain a pore-size distribution or mean-flow-pore measurement if the selected transport model requires a mean radius.
 2. Confirm whether the 85% porosity is manufacturer-reported for the exact tested sheet and whether it is a measured membrane property or a generic product specification.
 3. Obtain direct thermal-conductivity measurement for this membrane, or retain an explicit effective-medium model-form envelope and do not call it measured.
 4. Obtain gas permeance / air permeability or pore-size-distribution data for the exact membrane. If unavailable, keep the Wyon dusty-gas coefficient as a theory-based scenario, with pore-size and tortuosity alternatives clearly separated.
@@ -135,7 +135,7 @@ The existing `scripts/validate_gdr_3m.py` fits a reduced-order permeance to the 
 | Material | PP; source-supported |
 | Thickness | 110 µm; source-supported |
 | Porosity | 85%; source-listed, not used in workbook calculation |
-| Pore radius | Conflicted definition; unresolved |
+| Bubble-point pore diameter | 0.59 µm; manufacturer definition confirmed. Mean pore radius / pore-size distribution still unavailable |
 | Solid PP thermal conductivity | Literature correlation available |
 | Effective porous-membrane conductivity | Model-dependent estimate only |
 | Exact 3M effective conductivity | Not found |
@@ -151,3 +151,20 @@ The existing `scripts/validate_gdr_3m.py` fits a reduced-order permeance to the 
 3. Cancilla, N., Cipollina, A., Gurreri, L., & Ciofalo, M. (2026). *Direct Contact Membrane Distillation: A Critical Review of Transmembrane Heat and Mass Transfer Models*. Membranes, 16(2), 64. DOI: 10.3390/membranes16020064.
 4. Hitsov, I. et al. (2018). *Heat and Mass Transport in Modeling Membrane Distillation Configurations: A Review*. Frontiers in Energy Research, 6, 130. DOI: 10.3389/fenrg.2018.00130.
 5. Schofield, R. W. et al. (1990). Experimental effective thermal conductivity of dry air-filled Enka PP membrane as summarized in Cancilla et al. (2026).
+
+
+## 7. Source-reconciliation addendum — pore metric and transport-property limits (2026-12-13)
+
+A second, independent source was located: Tilton & DeCaluwe (2018), *Overcoming the Technical Barriers to Membrane Distillation: Conductive Heat Losses and Polarization Phenomena*, U.S. Bureau of Reclamation DWPR Report 209, prepared by Colorado School of Mines. Its Table 2 explicitly identifies the 3M 0.2 µm polypropylene membrane's 0.59 µm value as **bubble-point pore diameter**, with thickness 110 µm and porosity 85%. This agrees with the footnote in Turchi et al. (2017), Table 4. The workbook's “Mean pore radius” description is therefore not supported by the manufacturer-specification source chain.
+
+Consequences:
+- Store 0.59 µm as `bubble_point_pore_diameter_um`.
+- A geometric conversion to 0.295 µm gives the bubble-point radius, **not** a mean pore radius.
+- Do not use 0.295 µm as the mean radius in the Wyon/DGM transport expression without explicitly labelling it as a maximum-pore proxy and conducting sensitivity analysis.
+- The 3M 0.2 µm commercial/nominal designation, 0.59 µm bubble-point diameter, and pore-size distribution are distinct quantities.
+
+The 2018 Bureau of Reclamation report documents separate membrane-screening experiments on 17 membranes and reports performance for the 3M 0.2 µm membrane. Those tests used a modified SEPA flow cell and different operating conditions from the Villa GDR workbook. They provide independent membrane-characterization context but do not establish a transferable 3M vapour permeance for the GDR module. The report's abstract also notes that no clear trend consistently explained membrane performance and that FIB-SEM did not resolve the nanometre-scale fibres.
+
+No exact 3M membrane air-permeability or water-vapour permeance measurement for the GDR sheet was found in the reviewed sources. The Sterlitech Aspire QL822 listing is a separate ePTFE membrane with a polypropylene backing layer; it is not the 3M unsupported polypropylene membrane in the selected workbook. It cannot supply a permeability value for this 3M case.
+
+**Updated decision:** pore-value definition is clarified; the model-required mean pore radius remains unavailable. Solid PP conductivity remains literature-supported; effective porous-membrane conductivity remains a model-form estimate; exact 3M vapour permeance remains unavailable. Quantitative comparison and parameter fitting remain blocked.
