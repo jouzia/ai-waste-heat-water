@@ -110,6 +110,21 @@ nacl_thermodynamic_status:
   iapws08_standard_seawater_valid_for_binary_nacl: false
   local_axial_molality_updates_reflected_by_current_override: false
   binary_nacl_pitzer_implementation_complete: false
+  partanen_2020_aw_by_hot_feed_temperature_c:
+    "40": 0.99768079
+    "45": 0.99768193
+    "50": 0.99768324
+    "55": 0.99768472
+    "60": 0.99768637
+    "65": 0.99768818
+  partanen_2020_osmotic_coefficient_by_hot_feed_temperature_c:
+    "40": 0.937771
+    "45": 0.937308
+    "50": 0.936781
+    "55": 0.936178
+    "60": 0.935511
+    "65": 0.934779
+  activity_calculation_density_assumption_kg_l: 1.0
   production_solver_changed: false
 comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_comparison_readiness.md"
 comparison_readiness:
