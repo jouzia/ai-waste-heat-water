@@ -59,6 +59,8 @@ sources:
     status: "primary experimental source; raw observations not retrieved; publisher preview supports membrane/module geometry and stability/replication details; full numerical figures remain inaccessible; polarization quantities are calculated in the accessible account, not established as direct interface-salinity measurements; quantitative reconstruction and validation remain blocked"
     access_date: "2026-12-12"
 
+
+
   - id: MD-DCMD-DYNAMIC-ALI-2020
     title: "Developing and validating a dynamic model of water production by direct-contact membrane distillation"
     authors: "Ali, Orfi, and Najib"
@@ -288,7 +290,7 @@ sources:
   - id: WRI-AQUEDUCT-4.0
     title: "Aqueduct 4.0 Current and Future Global Maps Data"
     year: 2026
-    role: B
+    role: C
     used_for:
       - "basin-level water-stress screening"
       - "future water-stress scenario layer"
@@ -368,7 +370,6 @@ sources:
 
   - id: BARNETT-ITZHAKI-2026-AI-WATER
     title: "The water footprint of artificial intelligence: Emerging solutions and governance imperatives"
-    authors: "Barnett and Itzhaki"
     year: 2026
     role: B
     used_for:
@@ -413,7 +414,7 @@ sources:
       - "historical plant-level inventory and freshwater/inland sample reconciliation"
       - "source coefficients underlying Zhang et al. (2021) national thermoelectric freshwater-consumption estimates"
     url: "https://www.ceew.in/publications/implications-shared-socio-economic-pathways-india-long-term-electricity-generation"
-    pdf_url: "https://www.ceew.in/sites/default/files/CEEW-Implications-of-Shared-Socio-economic-Pathways-for-India-Longterm.pdf"
+    pdf_url: "https://www.ceew.in/sites/default/files/CEEW-Implications-of-Shared-Socio-Economic-Pathways-for-India-Longterm.pdf"
     status: "India-specific survey/compiled withdrawal evidence; coal/gas consumption estimates are ratio-derived using Macknick et al. factors, not directly metered; ash-handling included; not a site-year Tamil Nadu or current grid factor"
     access_date: "2026-11-27"
   - id: NLC-NNTPS-ENV-STATEMENT-2021-22
@@ -421,10 +422,135 @@ sources:
     year: 2023
     role: B
     used_for:
-      - "operational water consumption and generation reconciliation for NNTPS"
-    url: "https://parivesh.nic.in/"
-    status: "source record retained; detailed audit documented separately"
+      - "operator-reported NNTPS process (32,712.46 m3/day as printed), cooling (1,165.15 m3/day), and domestic (5,597.12 m3/day) water volumes"
+      - "reported process-water intensities of 0.111 L/kWh (FY2020-21) and 0.069 L/kWh (FY2021-22); two-year CEA net-generation cross-check supports a monthly-total/unit-label hypothesis but does not prove it; not accepted as a factor"
+      - "mine-water source context from the separate environmental-clearance compliance table; FY 2021-22 statement has no source-wise volume split"
+    url: "https://environmentclearance.nic.in/writereaddata/Monitoring/56803999_NLC%20Thermal%20Power%20plant%202023_compressed.pdf"
+    status: "official-compliance-report-with-operator-reported-environmental-statement; CEA net-generation denominators corroborated at 3,176.32 MU (FY2020-21) and 5,758.70 MU (FY2021-22); volume-period and FW/NFW source-boundary ambiguity unresolved; excluded from factor ledger"
     access_date: "2026-11-27"
+
+  - id: NLC-ANNUAL-REPORT-2021-22
+    title: "NLC India Limited Integrated Annual Report 2021-22"
+    year: 2022
+    role: B
+    used_for:
+      - "NNTPS gross and net electricity generation denominators for FY 2020-21 and FY 2021-22"
+      - "cross-check of NNTPS environmental-statement water intensity"
+    url: "https://nsearchives.nseindia.com/corporate/NLCINDIA_07092022181900_AnnualReport22.pdf"
+    status: "official company annual report; NNTPS generation denominator is company-reported; cross-check only, not a water factor"
+    access_date: "2026-11-27"
+
+  - id: MD-DCMD-ABDELRAHMAN-2008
+    title: "Modeling Temperature and Salt Concentration Distributions in Direct Contact Membrane Distillation"
+    authors: "Abdel-Rahman, A.K."
+    year: 2008
+    role: C
+    used_for:
+      - "secondary reproduction of Martínez-Díez and Vázquez-González (1999) pure-water flux and temperature-polarization validation data"
+      - "independent source-lineage cross-check for the 1999 DCMD benchmark"
+      - "not primary experimental observations; no digitization performed"
+    url: "https://jesaun.journals.ekb.eg/article_118726_da32ffe17fd391f214e6e2c75cb91678.pdf"
+    status: "secondary-validation-reproduction; pure-water subset only; no new points extracted"
+    access_date: "2026-11-27"
+
+  - id: CEA-THERMAL-WATER-AUDIT-SOP-2026
+    title: "CEA Framework for Water Audit of Thermal Power Plants: Standard Operating Procedure (November 2026 release)"
+    year: 2026
+    role: A
+    used_for:
+      - "definition and calculation boundary for coal/lignite thermal-plant specific water consumption"
+      - "SWC formula: FW1+FW2 external freshwater input divided by net generation; outflows and losses are reconciled separately"
+      - "separation of FW1/FW2 freshwater input from NFW1/NFW2/NFW3 non-fresh inputs and internal reuse"
+      - "classification of mine water as NFW3; saline borewell water remains a groundwater/FW2 source subject to EC/CTO wording"
+      - "applicability boundary: coal/lignite plants; gas and combined-cycle plants are excluded from this SOP"
+    url: "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/11d5a51e-44a5-4d66-817a-5a1dd76a786d"
+    status: "official November 2026 release; current PDF and definitions verified; method/template only; actual plant/month observations not retrieved"
+    access_date: "2026-11-27"
+
+  - id: CEA-ANNUAL-REPORT-2024-25
+    title: "Central Electricity Authority Annual Report 2024-25"
+    year: 2025
+    role: B
+    used_for:
+      - "official statement that plant-wise Monthly Environmental Stack Emission Status Reports with specific water consumption have been published from June 2022"
+      - "evidence of reporting history, not a source of retrieved plant/month observations"
+    url: "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/f60d07cd-b057-42b7-9da8-19d5d559dc2a"
+    status: "official publication-history statement; populated monthly reports not located in public CEA navigation"
+    access_date: "2026-11-27"
+  - id: MACKNICK-NREL-OPERATIONAL-WATER-FACTORS-2011
+    title: "A Review of Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies"
+    authors: "Macknick, J.; Newmark, R.; Heath, G.; Hallett, K.C."
+    year: 2011
+    role: B
+    used_for:
+      - "global technology-level consumption-to-withdrawal ratios applied by CEEW 2017 to Indian coal/gas withdrawal observations"
+      - "methodological lineage only; not direct Indian plant measurements"
+    report_number: "NREL/TP-6A20-50900"
+    doi: "10.2172/1009674"
+    url: "https://www.nrel.gov/docs/fy11osti/50900.pdf"
+    status: "global literature review; technology-level ranges; not an India-specific or site-specific factor"
+    access_date: "2026-11-27"
+  - id: CEEW-ENERGY-WATER-NEXUS-2018
+    title: "Energy-Water Nexus and Efficient Water-Cooling Technologies for Thermal Power Plants in India: An Analysis within an Integrated Assessment Modelling Framework"
+    authors: "Chaturvedi, V.; Sugam, R.K.; Nagar Koti, P.; Neog, K."
+    year: 2018
+    role: B
+    used_for:
+      - "follow-on India thermal-power water/cooling modelling context"
+      - "cross-report lineage check against CEEW 2017"
+    url: "https://www.niti.gov.in/node/698"
+    pdf_url: "https://www.niti.gov.in/sites/default/files/2023-03/Energy-Water%20Nexus%20and%20Efficient%20Water-Cooling%20Thermal%20Power%20Plants%20in%20IndiaTechnologies%20for%20An%20Analysis%20within%20an%20Integrated%20Assessment%20Modelling%20Framework.pdf"
+    status: "NITI Aayog-sponsored CEEW report; related modelling lineage, not an independent measurement dataset or confirmation of CEEW 2017 plant factors"
+    access_date: "2026-11-27"
+  - id: CSTEP-POWER-SECTOR-WATER-RESOURCES-2018
+    title: "Impact of Power Sector Growth on Water Resources"
+    authors: "Srinivasan, S.; Kanudia, A.; Roshna, N.; Dharmala, N."
+    year: 2018
+    role: B
+    used_for:
+      - "secondary cross-report comparison of coal CT/OTC withdrawal and consumption coefficients"
+      - "audit of the 30% coal ash-handling uplift and potential double-counting against CEEW 2017"
+    report_number: "CSTEP-Report-2018-02"
+    url: "https://www.niti.gov.in/sites/default/files/2019-06/Final%20Report%20of%20the%20Research%20Study%20on%20Impact%20of%20Power%20Sector%20Growth%20on%20Water%20Resources%20conducted%20by%20C-STEP_Bangalore.pdf"
+    status: "NITI Aayog-sponsored CSTEP system-modelling report; cites CEEW and literature; not independent plant measurement; do not apply an additional ash-handling uplift to CEEW factors without resolving lineage"
+    access_date: "2026-11-27"
+  - id: ZHANG-THERMOELECTRIC-WATER-STRESS-INDIA-2021
+    title: "Thermoelectric Power Generation and Water Stress in India: A Spatial and Temporal Analysis"
+    authors: "Zhang, C.; Yang, J.; Urpelainen, J.; Chitkara, P.; Zhang, J.; Wang, J."
+    year: 2021
+    role: B
+    used_for:
+      - "national historical thermal-fleet freshwater consumption aggregation for 2009-2018"
+      - "2027 national thermal-water projection and spatial water-stress context"
+      - "conditional national thermal factor used only for a Tamil Nadu delivered-kWh screening calculation"
+    doi: "10.1021/acs.est.0c08724"
+    url: "https://pubs.acs.org/doi/10.1021/acs.est.0c08724"
+    status: "peer-reviewed national bottom-up database/model; applies CEEW 2017 factors; not a Tamil Nadu grid factor or independent validation of underlying technology coefficients"
+    access_date: "2026-11-27"
+  - id: RBI-HANDBOOK-STATEWISE-TD-LOSSES-TABLE-141
+    title: "Handbook of Statistics on Indian States: Table 141, State-wise Electricity Transmission and Distribution Losses"
+    authors: "Reserve Bank of India (table source: Central Electricity Authority)"
+    year: 2022
+    role: B
+    used_for:
+      - "historical Tamil Nadu T&D loss value of 19.12% for FY 2018-19"
+      - "conditional gross-up from generation-side to delivered-kWh screening factor"
+    url: "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=21531"
+    status: "historical state-level T&D loss statistic sourced from CEA; not current or marginal technical loss; screening adjustment only, not a state-grid electricity-water factor"
+    access_date: "2026-11-27"
+
+  - id: CSE-WATER-INEFFICIENT-POWER-2021
+    title: "Water-Inefficient Power: Implementing Water Norms and Zero Discharge in India's Coal-Power Fleet"
+    authors: "Centre for Science and Environment"
+    year: 2021
+    role: B
+    used_for:
+      - "historical plant-level Tamil Nadu thermal SWC screening values in Table 3.8"
+      - "source-quality evidence on inconsistent, under-reported, and unverified plant self-reporting"
+    url: "https://www.cseindia.org/content/downloadreports/10856"
+    status: "secondary compilation of plant-reported 2017-2020 data; historical screening only, not a current grid factor or independently audited consumption factor"
+    access_date: "2026-11-27"
+
   - id: NREL-OPENEI-OPERATIONAL-WATER-FACTORS
     title: "Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies"
     authors: "Macknick, J.; Newmark, R.; Heath, G.; Hallett, K.C."
@@ -440,6 +566,7 @@ sources:
     dataset_last_updated: "2025-10-07"
     status: "US-only literature-derived technology factors; not used as a global or non-US grid-average factor"
     access_date: "2026-11-27"
+
   - id: CEA-CLEAN-ENERGY-DIVISION-PAGE
     title: "CEA Clean Energy and Energy Transition Division — Environmental Data Formats"
     year: 2026
@@ -450,6 +577,7 @@ sources:
     url: "https://www.cea.nic.in/divisionPage/510?lang=en"
     status: "official template and access-check page; report lists display No Reports Found"
     access_date: "2026-11-27"
+
   - id: CEA-PUBLIC-REPORT-ARCHIVE
     title: "Central Electricity Authority public report archive"
     year: 2026
@@ -460,6 +588,19 @@ sources:
     url: "https://cea.nic.in/archive?lang=en"
     status: "official archive index; environmental SWC report series not listed in inspected monthly-report categories"
     access_date: "2026-11-27"
+
+  - id: RS-AU480-ANNEXURE-II-2024
+    title: "Rajya Sabha Unstarred Question No. 480 (6 February 2024), Annexure II — Fuel-wise, station-wise generation of plants in Tamil Nadu from FY2021-22 to FY2023-24 (up to December 2023)"
+    authors: "Ministry of Power, Government of India"
+    year: 2024
+    role: B
+    used_for:
+      - "official station-wise generation for Neyveli New TPP: FY2021-22 6177.93 MU, FY2022-23 7156.19 MU, and FY2023-24 through December 5151.72 MU"
+      - "matched FY2021-22 generation denominator candidate for the NNTPS environmental statement consistency audit"
+    url: "https://sansad.in/getFile/annex/263/AU480.pdf?source=pqars"
+    status: "official parliamentary station-wise generation table; generation basis is not labelled gross or net in the annexure; use only with period/boundary caveats"
+    access_date: "2026-11-27"
+
   - id: CAG-NLC-OPERATIONAL-PERFORMANCE-2025
     title: "Report of the Comptroller and Auditor General of India on Operational Performance of NLC India Limited (Report No. 35 of 2025)"
     authors: "Comptroller and Auditor General of India"
@@ -472,6 +613,7 @@ sources:
     url: "https://cag.gov.in/uploads/download_audit_report/2026/CAG---NLC-India-Limited-2025-English-FINAL-SIGNATORY-10-12-2025-0698c6a3b5d7e42.69686670.pdf"
     status: "official performance-audit report using management-reported SWC data; source-water composition and consumptive fraction not supplied; NNTPS not in audit scope"
     access_date: "2026-11-27"
+
   - id: MD-DCMD-POLARIZATION-2000
     title: "Study of Polarization Phenomena in Membrane Distillation of Aqueous Salt Solutions"
     authors: "Martínez-Díez, L.; Florido-Díaz, F.J.; Vázquez-González, M.I."
@@ -485,6 +627,7 @@ sources:
     url: "https://www.tandfonline.com/doi/abs/10.1081/SS-100100237"
     status: "publisher abstract and bibliographic record available; full text, figures, and experimental tables not verified; no extraction or validation claim"
     access_date: "2026-11-27"
+
   - id: MD-DCMD-EVAPORATION-EFFICIENCY-1999
     title: "Study of evaporation efficiency in membrane distillation"
     authors: "Martínez-Díez, L.; Florido-Díaz, F.J.; Vázquez-González, M.I."
@@ -498,6 +641,7 @@ sources:
     url: "https://doi.org/10.1016/S0011-9164(99)00174-5"
     status: "publisher abstract and bibliographic record available; full text, figures, and experimental tables not verified; no extraction or validation claim"
     access_date: "2026-11-27"
+
   - id: CEA-RATE-OF-SALE-2021-22
     title: "CEA Rate of Sale of Power for the Year 2021-22"
     year: "2021-22"
@@ -508,6 +652,7 @@ sources:
     url: "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/2e528aa8-4495-4866-bef8-7f4aafe5099c"
     status: "official CEA rate-of-sale report; table header identifies Net Gen and row 258 identifies NEYVELI NEW TPS; used only for generation denominator"
     access_date: "2026-11-27"
+
   - id: CEA-RATE-OF-SALE-2020-21
     title: "CEA Executive Summary on Power Sector (March 2023), Section H: Rate of Sale of Power for 2020-21"
     year: "2020-21"
@@ -518,6 +663,7 @@ sources:
     url: "https://www.cea.nic.in/api/dashboardReports/download-pdf/en/784b0870-4441-4746-a117-923c27b1cdd0"
     status: "official CEA report; Section H table header identifies Net Gen and the NEYVELI NEW TPS row reports 3,176.32 MU; used only for generation denominator"
     access_date: "2026-11-27"
+
   - id: RS-AU4143-ANNEXURE-I-2026
     title: "Ministry of Power, Government of India, Rajya Sabha Unstarred Question No. 4143, answer dated 30 March 2026, Annexure I: State-wise source-wise generation"
     year: 2026
@@ -528,6 +674,7 @@ sources:
     url: "https://sansad.in/getFile/annex/270/AU4143_rTvmQ0.pdf?source=pqars"
     status: "official parliamentary answer; thermal, nuclear, and large-hydro generation reported for stations >=25 MW; renewable generation as separately reported; generation basis not explicitly labelled gross/net; not a water-use dataset or consumption mix"
     access_date: "2026-11-27"
+
   - id: RS-AU480-ANNEXURES-II-III-2024
     title: "Ministry of Power, Government of India, Rajya Sabha Unstarred Question No. 480, answer dated 6 February 2024, Annexures II–III: Tamil Nadu station-wise generation and central-station firm allocations"
     year: 2024
