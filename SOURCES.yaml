@@ -56,8 +56,8 @@ sources:
       - "publisher-preview evidence on calculated concentration-polarization results; direct membrane-interface salinity measurement is not established from the accessible source"
     doi: "10.1016/S0376-7388(98)00349-4"
     url: "https://doi.org/10.1016/S0376-7388(98)00349-4"
-    status: "primary experimental source; raw observations not retrieved; publisher preview supports membrane/module geometry and stability/replication details; full numerical figures remain inaccessible; polarization quantities are calculated in the accessible account, not established as direct interface-salinity measurements; quantitative reconstruction and validation remain blocked"
-    access_date: "2026-12-12"
+        status: "primary experimental source; raw observations not retrieved; publisher preview supports membrane/module geometry and stability/replication details; polarization quantities are calculated in the accessible account, not established as direct interface-salinity measurements; quantitative reconstruction and validation remain blocked"
+        access_date: "2026-12-12"
 
 
 
