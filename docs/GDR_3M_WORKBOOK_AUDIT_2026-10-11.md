@@ -53,3 +53,8 @@ After the row-level artifact was generated, a separate calculation recomputed an
 **Primary time-series observations have been extracted for 12 candidate operating conditions.** This advances data availability but does not yet constitute model validation. Before using these cases quantitatively, the model must be configured with the correct membrane properties, flow arrangement, measured boundary temperatures, and defensible channel heat-transfer coefficients. Freeze a development/held-out split by operating condition before fitting. The two cold-side setpoint groups (20 °C and 30 °C) are a candidate split, not yet a formally frozen validation design.
 
 The raw workbook and the derived summary are CC BY 4.0 material; the summary is a transformed extraction. Cite Villa et al. (2018), preserve the source checksum, and identify the regression/uncertainty transformations.
+
+
+## 2026-12-13 membrane pore-value source correction
+
+The earlier audit treated the workbook's “Mean pore radius” label and the related GRC manufacturer's “Bubble Point Pore Diameter” definition as unresolved. A second independent source now settles the manufacturer definition: Tilton & DeCaluwe (2018), U.S. Bureau of Reclamation DWPR Report 209, Table 2, explicitly gives 0.59 µm as the **bubble-point pore diameter** for the 3M 0.2 µm polypropylene membrane, with 110 µm thickness and 85% porosity. The workbook label is inaccurate. Store the value as bubble-point diameter; do not use half of it as the mean pore radius without an explicit proxy assumption. See `04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_membrane_property_audit.md`.
