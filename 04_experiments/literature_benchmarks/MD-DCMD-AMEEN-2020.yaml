@@ -22,7 +22,7 @@ dataset:
   second_pass_screenshot_readings_recorded_for_all_observations: true
   reviewed_figure_4_points: 3
   csv_repository_path: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_observations.csv"
-  csv_transfer_status: pending
+  csv_transfer_status: committed_and_fetch_verified
 digitization_audit:
   file: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
   second_pass_reading_agreement:
