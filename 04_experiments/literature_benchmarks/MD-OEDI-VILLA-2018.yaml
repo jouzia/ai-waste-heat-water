@@ -4,7 +4,7 @@ source_id: MD-OEDI-VILLA-2018
 citation: "Villa, D., Vanneste, J., Cath, T., Turchi, C., & Akar, S. (2018). Membrane Specifications for Multi-Configuration Membrane Distillation Model. Geothermal Data Repository, National Renewable Energy Laboratory."
 doi: "10.15121/1452747"
 source_url: "https://gdr.openei.org/submissions/1016"
-status: partial_condition_level_summary_extracted_row_level_ledger_pending
+status: source_linked_row_level_ledger_and_condition_summary_extracted_comparison_readiness_blocked
 observation_ledger: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_observations.yaml"
 reproducible_retrieval:
   downloader_script: "scripts/download_gdr_villa.py"
@@ -53,6 +53,18 @@ extraction_rules:
   - "Split development and held-out configurations before parameter fitting."
   - "Report whether operating conditions and membrane geometry fall inside the model's applicability domain."
   - "Attribute the dataset under CC BY 4.0, link the licence, and state changes. Keep measured Data-sheet values separate from calculated values in Theoretical sheets."
+comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_comparison_readiness.md"
+comparison_readiness:
+  condition_count: 12
+  source_linked_row_count: 631
+  measured_four_stream_temperatures_available: true
+  channel_geometry_available: true
+  quantitative_model_comparison_ready: false
+  blocking_items:
+    - "Flow sensor channels include negative values and Inf; exact nominal feed/permeate flow basis requires resolution."
+    - "Membrane thermal conductivity and model-specific membrane transport parameters are not established by the workbook."
+    - "Current model water-activity treatment must be made compatible with the 4 g/L NaCl feed."
+  parameter_fitting_approved: false
 validation_use:
   intended: "Candidate independent experimental benchmark for the modern 1-D DCMD model and heat/mass-transfer correlation comparison."
   not_intended: "Not direct validation of the Keshavarzzadeh 2020 source-specific implementation unless geometry, membrane, salinity, and boundary conditions are reconstructed to match."
