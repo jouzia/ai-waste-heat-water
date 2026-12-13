@@ -6,7 +6,7 @@ DOI: 10.15121/1452747
 
 The 3M plate-and-frame counter-current DCMD workbook is the preferred next experimental dataset to assess for model comparison, ahead of Ameen et al. (2020). It is materially better documented: it contains 12 temperature-condition time series, measured inlet/outlet temperatures for both streams, and a Specifications worksheet with membrane and channel dimensions.
 
-**It is not yet approved for quantitative model comparison.** The flow sensor channels contain invalid or physically inconsistent values, the nominal flow description must be resolved by stream, and the current model's membrane and NaCl property inputs are not all directly supplied by the workbook. No simulation or parameter fitting is performed by this assessment.
+**It is not yet approved for quantitative model comparison.** All 12 condition sheets explicitly declare 1.0 L/min for both feed and distillate in their static calculation blocks, but the time-series high-range sensor channels report different magnitudes and the low-range channels contain Inf throughout. The sensor sign convention and disagreement remain unresolved. The current model's membrane and NaCl property inputs are also not all directly supplied by the workbook. No simulation or parameter fitting is performed by this assessment.
 
 ## Why this dataset is preferred over Ameen
 
@@ -34,8 +34,8 @@ The 3M plate-and-frame counter-current DCMD workbook is the preferred next exper
 | Cold-side setpoint groups | 20 and 30 °C | Nominal worksheet labels; use measured temperatures for comparisons |
 | Hot-side setpoint groups | 40–65 °C | Nominal worksheet labels; use measured temperatures for comparisons |
 | Stream inlet/outlet temperatures | Four measured temperature channels in each time series | Available as raw workbook measurements; use extracted row-level values, not setpoint labels |
-| Feed flow | GDR landing page describes 1 L/min | Nominal only; do not treat invalid sensor channels as validated measurements |
-| Permeate flow | Workbook includes distillate-flow sensor channels, but recorded values include negative values and Inf | Not currently reliable; source flow specification and sensor conventions require resolution |
+| Feed flow | Every condition sheet's static calculation block: “Measured Feed Flow Rate” = 1.0 LPM | Workbook-declared baseline; high-range time-series sensor has median -0.603429 LPM and unresolved sign/magnitude discrepancy |
+| Distillate flow | Every condition sheet's static calculation block: “Measured Distillate Flow Rate” = 1.0 LPM | Workbook-declared baseline; high-range time-series sensor has median +0.424809 LPM and unresolved magnitude discrepancy; low-range sensor is Inf throughout |
 | Flux | Derived from cumulative distillate volume versus runtime | Reproducible derived target; not an author-tabulated instantaneous flux series |
 
 ## Data integrity and known anomalies
@@ -48,7 +48,7 @@ The workbook audit records:
 - Theoretical-sheet flux values match the OLS-derived values to displayed precision; this is a same-workbook arithmetic cross-check, not an independent measurement.
 - A conflicting “CLARCOR QL822” label occurs in the Theoretical worksheet, while the workbook filename and Specifications sheet identify 3M polypropylene.
 - A constant 42.0 LMH field and a near-zero signed flux field are inconsistent with the cumulative-volume-derived flux and are excluded.
-- Some flow sensor channels contain negative values or Inf. They must not be silently repaired or substituted.
+- The workbook's static calculation block declares 1.0 LPM for both feed and distillate streams in all 12 condition sheets. The block also calculates temperature-dependent mass flow and two channel-velocity estimates. These are explicit workbook-declared values, but they are not corroborated by the time-series sensor channels.\n- Across 631 time-series records, the high-range feed channel is negative throughout (median -0.603429 LPM), the high-range distillate channel is positive throughout (median +0.424809 LPM), and both low-range channels are Inf throughout. The consistent signs may encode flow direction; no documented sign convention or calibration resolves why the magnitudes differ from 1.0 LPM. Preserve all raw values; do not silently repair or substitute them.\n- The Specifications sheet also provides diamond-mesh spacer geometry, spacer porosity 0.921035, and hydraulic diameters of 0.00357105 m (neglecting spacer) and 0.00251982 m (porosity method). These are alternative calculation methods, not interchangeable constants.
 
 The HAC intervals in the condition summary describe time-series regression uncertainty in the cumulative-volume slope. They are not replicate-to-replicate experimental uncertainty or instrument uncertainty.
 
@@ -56,27 +56,27 @@ The HAC intervals in the condition summary describe time-series regression uncer
 
 ### Reduced-order axial channel model
 
-The model requires stream inlet temperatures and mass-flow rates, membrane area, membrane permeance, membrane thermal conductivity, membrane thickness, and feed/permeate heat-transfer coefficients. The workbook supplies measured stream temperatures, membrane area/thickness, and channel geometry. It does not yet provide a fully defensible pair of stream mass-flow rates or every membrane transport property required by the current model.
+The model requires stream inlet temperatures and mass-flow rates, membrane area, membrane permeance, membrane thermal conductivity, membrane thickness, and feed/permeate heat-transfer coefficients. The workbook supplies measured stream temperatures, membrane area/thickness, and channel geometry. The static calculation block provides a source-declared 1.0 LPM baseline for each stream and corresponding temperature-dependent mass-flow rates. However, the raw sensor channels conflict in magnitude and their sign/calibration basis is undocumented. Every membrane transport property required by this implementation is not supplied.
 
 ### Wyon coupled channel/surface model
 
-The model requires stream temperatures and velocities, channel hydraulic diameter and length, membrane thermal conductivity/thickness/pore radius/porosity, and a compatible salinity basis. Channel length, width and height are documented, so hydraulic diameter and cross-section can be derived with an explicit rectangular-channel assumption. However, the flow-sensor anomaly prevents validated velocities until the nominal flow basis and both stream flow rates are resolved. Membrane thermal conductivity is not established by the workbook. The workbook's 4 g/L NaCl feed must not be silently passed through a natural-seawater salinity/activity model.
+The model requires stream temperatures and velocities, channel hydraulic diameter and length, membrane thermal conductivity/thickness/pore radius/porosity, and a compatible salinity basis. Channel length, width and height are documented, so hydraulic diameter and cross-section can be derived with an explicit rectangular-channel assumption. The workbook supplies two hydraulic-diameter definitions and velocities for the 1.0 LPM baseline: 0.0417084 m/s neglecting spacer and 0.0452842 m/s using the spacer-porosity method. The selected hydraulic-diameter/velocity method must be explicit; the sensor-derived alternative remains unresolved. Membrane thermal conductivity is not established by the workbook. The workbook's 4 g/L NaCl feed must not be silently passed through a natural-seawater salinity/activity model.
 
 ## Allowed use now
 
 1. Preserve the 631-row source-linked time series and the 12 derived condition-level flux summaries.
 2. Use the four measured temperature channels as source data after row-level quality checks.
-3. Use the dataset for flow-sensor provenance investigation, model-input mapping, and sensitivity planning.
-4. Treat the 20 °C and 30 °C cold-side groups as potential held-out/development partitions only after the data quality and flow interpretation are resolved.
-5. Keep the source workbook checksum, CC BY 4.0 attribution, row locators, and transformation records.
+3. Use the workbook-declared 1.0 LPM per stream as a clearly labelled baseline input for reconstruction planning; preserve the high-/low-range sensor records separately as unresolved diagnostics.\n4. Use the two documented hydraulic-diameter/velocity methods as an explicit geometry sensitivity, not as an unqualified single value.
+5. Treat the 20 °C and 30 °C cold-side groups as potential held-out/development partitions only after the data quality and flow interpretation are resolved.
+6. Keep the source workbook checksum, CC BY 4.0 attribution, row locators, and transformation records.
 
 ## Blocking items before quantitative comparison
 
-1. Resolve the exact nominal feed and permeate flow-rate specifications from the workbook's Specifications sheet and GDR metadata.
+1. Resolve the discrepancy between the static 1.0 LPM feed/distillate declarations and the high-range time-series sensor magnitudes; establish the sensor calibration and sign convention, or explicitly retain the static workbook values as baseline inputs with a documented limitation.
 2. Explain the negative and infinite flow-sensor readings from the original sensor columns and workbook notes; do not repair them without evidence.
 3. Establish source-supported membrane thermal conductivity and the membrane transport parameterization required by the chosen model.
 4. Select an NaCl-compatible water-activity/property treatment. Do not use a natural-seawater correlation as if it were validated for this NaCl dataset.
-5. Recompute any derived channel velocity and hydraulic diameter with explicit geometry assumptions and unit conversions.
+5. Select and document one hydraulic-diameter method for the primary run, and retain the alternative method as a geometry sensitivity.
 6. Freeze the condition-level development/held-out split before any parameter fitting.
 
 ## Final classification
@@ -85,9 +85,9 @@ The model requires stream temperatures and velocities, channel hydraulic diamete
 - 12 condition-level flux targets: extracted reproducibly from source time series.
 - Row-level measurements: 631 source-linked records.
 - Numerical stream temperatures: available in workbook time series.
-- Channel geometry: available in Specifications sheet.
-- Quantitative model comparison: blocked pending flow-rate/sensor resolution and model-specific membrane/NaCl property inputs.
+- Channel geometry: available, including spacer details and two hydraulic-diameter methods.
+- Quantitative model comparison: blocked pending a documented flow-channel discrepancy treatment and model-specific membrane/NaCl property inputs.
 - Parameter fitting approved: no.
 - Production solver changes authorized: no.
 
-This assessment promotes Villa 3M only as the next dataset to investigate. It does not claim that the dataset has already validated the model.
+See the companion flow-rate reconciliation: `MD-OEDI-VILLA-2018_flow_rate_reconciliation.md`. The 1.0 LPM static values provide a usable workbook-declared baseline, but do not resolve the conflicting sensor channels. This assessment promotes Villa 3M only as the next dataset to investigate. It does not claim that the dataset has already validated the model.
