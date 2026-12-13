@@ -77,6 +77,21 @@ channel_geometry:
   spacer_porosity: 0.921035227542858
   hydraulic_diameter_neglecting_spacer_m: 0.003571045576407507
   hydraulic_diameter_porosity_method_m: 0.002519819063290635
+membrane_property_audit: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_membrane_property_audit.md"
+membrane_property_status:
+  material: polypropylene
+  thickness_um: 110
+  membrane_porosity_fraction: 0.85
+  porosity_source_note: "Listed in Specifications sheet but marked not used in calculation."
+  pore_value_um: 0.59
+  pore_value_workbook_label: "Mean pore radius"
+  pore_value_related_grc_label: "Bubble Point Pore Diameter"
+  pore_definition_resolved: false
+  solid_polymer_thermal_conductivity: literature_correlation_available
+  effective_membrane_thermal_conductivity: model_dependent_estimate_only
+  exact_3m_effective_thermal_conductivity_found: false
+  exact_3m_vapour_permeance_found: false
+  quantitative_parameter_fitting_approved: false
 comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_comparison_readiness.md"
 comparison_readiness:
   condition_count: 12
@@ -86,7 +101,7 @@ comparison_readiness:
   quantitative_model_comparison_ready: false
   blocking_items:
     - "Workbook declares 1.0 LPM for both process streams in all 12 static calculation blocks, but high-range time-series sensor magnitudes conflict and low-range channels are Inf; sign/calibration convention is undocumented."
-    - "Membrane thermal conductivity and model-specific membrane transport parameters are not established by the workbook."
+    - "Exact 3M effective membrane thermal conductivity and water-vapour permeance are not measured in the workbook; PP literature correlations support only model-dependent conductivity estimates."\n    - "The 0.59 µm pore value is labelled mean pore radius in the workbook but bubble-point pore diameter in the related GRC manufacturer-property table; its definition is unresolved."
     - "Current model water-activity treatment must be made compatible with the 4 g/L NaCl feed."
   parameter_fitting_approved: false
 validation_use:
