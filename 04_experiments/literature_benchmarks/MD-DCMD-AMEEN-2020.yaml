@@ -14,7 +14,16 @@ membrane:
   channel_height: null
   hydraulic_diameter: null
   exact_permeate_flow_rate: null
+  permeate_flow_rate_reported_constant: true
+  permeate_flow_rate_numeric_value: null
   permeate_side_temperature_values: null
+  permeate_temperature_source_context:
+    related_2018_paper_doi: "10.22153/kej.2018.12.005"
+    reported_cold_stream_temperature_c: 20
+    scope: "Reported for the maximum-flux condition in the related 2018 study by the same experimental group using the same stated membrane/module specifications."
+    transferable_to_all_2020_observations: false
+    four_channel_inlet_outlet_temperatures_recorded_in_2020: true
+    numerical_run_level_temperature_values_published_in_2020_text: false
   quantitative_module_boundary_conditions_complete: false
 dataset:
   observation_count: 53
@@ -38,6 +47,12 @@ digitization_audit:
     model_runs_performed: false
     parameter_fitting_approved: false
   operating_conditions_crosswalk_status: consistent_with_paper_sections_3_1_to_4_3
+  related_2018_experimental_paper_reviewed: true
+  related_2018_paper_doi: "10.22153/kej.2018.12.005"
+  related_2018_paper_cold_stream_temperature_c: 20
+  related_2018_temperature_transfer_to_2020_runs_authorized: false
+  four_stream_temperatures_recorded_in_2020: true
+  numerical_four_stream_temperature_values_published: false
   source_condition_completeness: incomplete_permeate_side_numeric_conditions_and_channel_geometry_not_reported
   second_pass_reading_agreement:
     figure_4:
