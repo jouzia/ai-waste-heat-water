@@ -13,7 +13,7 @@ DOI: 10.3390/w12061575
 - Replicate count, standard deviation, standard error, instrument accuracy and numerical experimental error bars are not reported in the accessible source.
 - Digitization uncertainty is not quantified.
 - No experimental uncertainty interval is assigned.
-- Figure 6 error-bar marks are visible, but their statistical or measurement meaning is unspecified and numerical endpoints have not been digitized.
+- Visible error-bar marks occur in Figures 4, 6 and 8; their statistical or measurement meaning is unspecified and numerical endpoints have not been digitized.
 - The visible whiskers are not accepted as quantitative uncertainty and must not be used for weighted fitting.
 
 ## Geometry
@@ -54,3 +54,12 @@ The first Figure 4 discrepancy is classified as a likely first-pass transcriptio
 - Retain all 53 observations as provisional overall DCMD comparison candidates only.
 - Do not assign fabricated error bars or infer missing channel geometry.
 - Not approved for quantitative independent validation.
+
+
+## Operating-condition crosswalk correction (2026-12-13)
+
+A source-to-CSV crosswalk was completed against Sections 3.1–3.2 and 4.1–4.3 and Figures 4, 6 and 8 of the published article. The independent-variable levels, fixed conditions and row counts in all three CSV figure groups are consistent with the paper. See `MD-DCMD-AMEEN-2020_operating_conditions_crosswalk.md`.
+
+**Error-bar visibility correction:** visible error-bar marks occur in Figures 4, 6 and 8, not only Figure 6. Their statistical meaning and numerical endpoints are not established in the accessible article. They are not accepted as quantitative uncertainty and must not be used for weighted fitting.
+
+This crosswalk did not alter any flux values. All values remain provisional visual estimates.
