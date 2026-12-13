@@ -60,7 +60,7 @@ The model requires stream inlet temperatures and mass-flow rates, membrane area,
 
 ### Wyon coupled channel/surface model
 
-The model requires stream temperatures and velocities, channel hydraulic diameter and length, membrane thermal conductivity/thickness/pore radius/porosity, and a compatible salinity basis. Channel length, width and height are documented, so hydraulic diameter and cross-section can be derived with an explicit rectangular-channel assumption. The workbook supplies two hydraulic-diameter definitions and velocities for the 1.0 LPM baseline: 0.0417084 m/s neglecting spacer and 0.0452842 m/s using the spacer-porosity method. The selected hydraulic-diameter/velocity method must be explicit; the sensor-derived alternative remains unresolved. Membrane thermal conductivity is not established by the workbook. The workbook's 4 g/L NaCl feed must not be silently passed through a natural-seawater salinity/activity model.
+The model requires stream temperatures and velocities, channel hydraulic diameter and length, membrane thermal conductivity/thickness/pore radius/porosity, and a compatible salinity basis. Channel length, width and height are documented, so hydraulic diameter and cross-section can be derived with an explicit rectangular-channel assumption. The workbook supplies two hydraulic-diameter definitions and velocities for the 1.0 LPM baseline: 0.0417084 m/s neglecting spacer and 0.0452842 m/s using the spacer-porosity method. The selected hydraulic-diameter/velocity method must be explicit; the sensor-derived alternative remains unresolved. Membrane thermal conductivity is not established by the workbook. The related literature provides PP solid-polymer conductivity correlations, but effective porous-membrane conductivity depends on porosity, pore-gas conductivity, and the selected mixing model. The workbook's 0.59 µm value is called mean pore radius, while the related GRC manufacturer-property table calls the same value bubble-point pore diameter; this conflict prevents an unambiguous Wyon pore-radius input. The workbook's 4 g/L NaCl feed must not be silently passed through a natural-seawater salinity/activity model.
 
 ## Allowed use now
 
@@ -74,7 +74,7 @@ The model requires stream temperatures and velocities, channel hydraulic diamete
 
 1. Resolve the discrepancy between the static 1.0 LPM feed/distillate declarations and the high-range time-series sensor magnitudes; establish the sensor calibration and sign convention, or explicitly retain the static workbook values as baseline inputs with a documented limitation.
 2. Explain the negative and infinite flow-sensor readings from the original sensor columns and workbook notes; do not repair them without evidence.
-3. Establish source-supported membrane thermal conductivity and the membrane transport parameterization required by the chosen model.
+3. Resolve the 0.59 µm pore-value definition and establish exact 3M membrane thermal/permeance properties, or retain explicit literature/model-form bounds without describing them as measured. See `MD-OEDI-VILLA-2018_membrane_property_audit.md`.
 4. Select an NaCl-compatible water-activity/property treatment. Do not use a natural-seawater correlation as if it were validated for this NaCl dataset.
 5. Select and document one hydraulic-diameter method for the primary run, and retain the alternative method as a geometry sensitivity.
 6. Freeze the condition-level development/held-out split before any parameter fitting.
@@ -90,4 +90,4 @@ The model requires stream temperatures and velocities, channel hydraulic diamete
 - Parameter fitting approved: no.
 - Production solver changes authorized: no.
 
-See the companion flow-rate reconciliation: `MD-OEDI-VILLA-2018_flow_rate_reconciliation.md`. The 1.0 LPM static values provide a usable workbook-declared baseline, but do not resolve the conflicting sensor channels. This assessment promotes Villa 3M only as the next dataset to investigate. It does not claim that the dataset has already validated the model.
+See the companion flow-rate reconciliation: `MD-OEDI-VILLA-2018_flow_rate_reconciliation.md`. The 1.0 LPM static values provide a usable workbook-declared baseline, but do not resolve the conflicting sensor channels. The companion membrane-property audit concludes that exact 3M effective conductivity and permeance are not reported, and that the pore-radius definition conflicts between workbook and related GRC literature. The current 0.0551 W m⁻¹ K⁻¹ value is a legacy parallel-rule estimate using a high PP solid conductivity input, not a measured 3M property. This assessment promotes Villa 3M only as the next dataset to investigate. It does not claim that the dataset has already validated the model.
