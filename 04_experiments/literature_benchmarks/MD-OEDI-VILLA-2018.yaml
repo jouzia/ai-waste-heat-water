@@ -110,6 +110,12 @@ nacl_thermodynamic_status:
   iapws08_standard_seawater_valid_for_binary_nacl: false
   local_axial_molality_updates_reflected_by_current_override: false
   binary_nacl_pitzer_implementation_complete: false
+  binary_nacl_property_function_status: standalone_implemented_not_integrated
+  binary_nacl_property_function_path: "src/ai_water/nacl_properties.py"
+  binary_nacl_property_tests_path: "tests/test_nacl_properties.py"
+  binary_nacl_property_tests_added: true
+  binary_nacl_property_pytest_execution_status: not_run_environment_unavailable
+  binary_nacl_property_function_integrated_into_channel_solver: false
   partanen_2020_aw_by_hot_feed_temperature_c:
     "40": 0.99768079
     "45": 0.99768193
@@ -137,7 +143,7 @@ comparison_readiness:
     - "Workbook declares 1.0 LPM for both process streams in all 12 static calculation blocks, but high-range time-series sensor magnitudes conflict and low-range channels are Inf; sign/calibration convention is undocumented."
     - "Exact 3M effective membrane thermal conductivity and water-vapour permeance are not measured in the workbook; PP literature correlations support only model-dependent conductivity estimates."
     - "The workbook mislabels 0.59 µm as mean pore radius; Turchi et al. (2017) Table 4 and Tilton & DeCaluwe (2018) Table 2 identify it as bubble-point pore diameter. Mean pore radius and pore-size distribution remain unavailable."
-    - "Current Villa script applies a fixed Keshavarzzadeh-style water-activity override; the preferred Pitzer binary-NaCl temperature-dependent property pathway and cellwise local-molality update are not implemented. IAPWS-08 standard-seawater activity is not a composition-matched substitute."
+    - "Current Villa script still applies a fixed Keshavarzzadeh-style water-activity override. A standalone Partanen & Partanen (2020) binary-NaCl property function and tests have been added, but the function is not integrated into the channel solver and cellwise local-molality activity updates remain unimplemented. IAPWS-08 standard-seawater activity is not a composition-matched substitute."
   parameter_fitting_approved: false
 validation_use:
   intended: "Candidate independent experimental benchmark for the modern 1-D DCMD model and heat/mass-transfer correlation comparison."
