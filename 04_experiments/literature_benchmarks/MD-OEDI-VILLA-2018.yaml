@@ -78,6 +78,7 @@ channel_geometry:
   hydraulic_diameter_neglecting_spacer_m: 0.003571045576407507
   hydraulic_diameter_porosity_method_m: 0.002519819063290635
 membrane_property_audit: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_membrane_property_audit.md"
+nacl_thermodynamic_property_audit: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_NaCl_thermodynamic_property_audit.md"
 membrane_property_status:
   material: polypropylene
   thickness_um: 110
@@ -97,6 +98,19 @@ membrane_property_status:
   exact_3m_effective_thermal_conductivity_found: false
   exact_3m_vapour_permeance_found: false
   quantitative_parameter_fitting_approved: false
+nacl_thermodynamic_status:
+  feed_basis: "4 g/L NaCl; binary aqueous sodium chloride, not standard seawater"
+  approximate_initial_molality_mol_kg: 0.06872
+  solution_density_assumption_kg_l: 1.0
+  existing_script_activity_keshavarzzadeh: 0.998131
+  independent_screening_activity_2026_correlation: 0.997849
+  doe_pitzer_dilute_scaled_activity_25c: 0.997662
+  doe_pitzer_dilute_scaled_activity_60c: 0.997731
+  preferred_thermodynamic_framework: "Pitzer binary-NaCl osmotic coefficient / water activity"
+  iapws08_standard_seawater_valid_for_binary_nacl: false
+  local_axial_molality_updates_reflected_by_current_override: false
+  binary_nacl_pitzer_implementation_complete: false
+  production_solver_changed: false
 comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_comparison_readiness.md"
 comparison_readiness:
   condition_count: 12
@@ -108,7 +122,7 @@ comparison_readiness:
     - "Workbook declares 1.0 LPM for both process streams in all 12 static calculation blocks, but high-range time-series sensor magnitudes conflict and low-range channels are Inf; sign/calibration convention is undocumented."
     - "Exact 3M effective membrane thermal conductivity and water-vapour permeance are not measured in the workbook; PP literature correlations support only model-dependent conductivity estimates."
     - "The workbook mislabels 0.59 µm as mean pore radius; Turchi et al. (2017) Table 4 and Tilton & DeCaluwe (2018) Table 2 identify it as bubble-point pore diameter. Mean pore radius and pore-size distribution remain unavailable."
-    - "Current model water-activity treatment must be made compatible with the 4 g/L NaCl feed."
+    - "Current Villa script applies a fixed Keshavarzzadeh-style water-activity override; the preferred Pitzer binary-NaCl temperature-dependent property pathway and cellwise local-molality update are not implemented. IAPWS-08 standard-seawater activity is not a composition-matched substitute."
   parameter_fitting_approved: false
 validation_use:
   intended: "Candidate independent experimental benchmark for the modern 1-D DCMD model and heat/mass-transfer correlation comparison."
