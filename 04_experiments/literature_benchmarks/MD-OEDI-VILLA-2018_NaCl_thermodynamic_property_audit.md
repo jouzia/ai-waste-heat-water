@@ -170,3 +170,21 @@ These are model-calculated thermodynamic values from the published parameterizat
 The current Keshavarzzadeh-style fixed override (0.99813083) is higher by 0.000443–0.000450 across these six hot-side temperatures. It therefore predicts a smaller water-activity depression by approximately **19.1–19.4%** relative to the Partanen values. This comparison concerns only the saline-side activity multiplier; it is not a flux error estimate, because flux also depends on interface temperature, permeance, membrane transport, and heat-transfer closure.
 
 **This is now the preferred initial bulk-feed activity calculation for Villa's six hot-side setpoints.** The next property step is to convert local axial feed salt/water mass inventories to molality and reevaluate the same equation per cell. That must remain separate from membrane-interface concentration polarization. No solver or production code has been changed.
+
+
+## 9. Standalone binary-NaCl property function added (not solver-integrated)
+
+A separate implementation has now been added:
+
+- Module: `src/ai_water/nacl_properties.py`
+- Tests: `tests/test_nacl_properties.py`
+- Primary formulation: Partanen & Partanen (2020), Equations (2)–(3) and Table 1.
+- Public functions: `debye_huckel_alpha(T_C)`, `osmotic_coefficient_nacl(T_C, m)`, `nacl_water_activity(T_C, m)`, and `nacl_molality_from_g_per_litre(g_L, solution_density_kg_L)`.
+
+The module takes molality as its thermodynamic input. The separate concentration conversion helper requires an explicit solution density and does not infer one. The alpha parameter is linearly interpolated between the paper's 5 °C Table 1 entries; exact tabulated values are retained at the Villa setpoints 40, 45, 50, 55, 60 and 65 °C. The implementation API is conservatively bounded to 0–100 °C and 0–6 mol/kg.
+
+The test file covers the six Villa setpoint alpha values, the six previously calculated osmotic-coefficient and activity reference values at 0.06872 mol/kg, the pure-water limit, activity bounds, monotonic decrease with molality, explicit-density conversion, interpolation, and invalid inputs.
+
+**Verification limitation:** the new files were fetched back from GitHub and their contents verified. The execution environment could not clone the repository because outbound DNS/network access was unavailable, so the repository's pytest suite has **not** been run. Independent local equation checks reproduced the six expected Villa values and checked the activity trend/bounds, but these are not a substitute for running pytest in the repository environment.
+
+**Integration status:** no imports, configuration fields, or call sites in `md_channel.py`, `md_channel_countercurrent.py`, or `scripts/validate_gdr_3m.py` were changed. The production solver still uses its existing fixed Villa activity override, and the new function is not yet connected to cellwise bulk molality or membrane-interface concentration polarization. The standalone function is a tested-in-design candidate, not yet a validated production property pathway. The separate flow-rate and membrane-property blockers remain unchanged.
