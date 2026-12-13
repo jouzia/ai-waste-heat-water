@@ -84,9 +84,14 @@ membrane_property_status:
   membrane_porosity_fraction: 0.85
   porosity_source_note: "Listed in Specifications sheet but marked not used in calculation."
   pore_value_um: 0.59
-  pore_value_workbook_label: "Mean pore radius"
-  pore_value_related_grc_label: "Bubble Point Pore Diameter"
-  pore_definition_resolved: false
+  pore_value_workbook_label: "Mean pore radius (workbook label; contradicted by manufacturer source)"
+  pore_value_related_grc_label: "Bubble Point Pore Diameter; independently confirmed by US Bureau of Reclamation DWPR Report 209, Table 2"
+  pore_definition_resolved: true
+  pore_metric_interpretation: bubble_point_pore_diameter
+  mean_pore_radius_available: false
+  bubble_point_radius_proxy_um: 0.295
+  bubble_point_radius_proxy_approved_as_mean_radius: false
+  pore_definition_source: "Tilton & DeCaluwe (2018), US Bureau of Reclamation DWPR Report 209, Table 2; https://www.usbr.gov/research/dwpr/reportpdfs/report209.pdf"
   solid_polymer_thermal_conductivity: literature_correlation_available
   effective_membrane_thermal_conductivity: model_dependent_estimate_only
   exact_3m_effective_thermal_conductivity_found: false
