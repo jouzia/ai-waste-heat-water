@@ -104,13 +104,13 @@ cases:
     doi_or_stable_identifier: "10.3390/w12061575"
     configuration: "flat-sheet DCMD; synthetic aqueous NaCl"
     extraction_status: "53 provisional visual flux readings from Figures 4, 6, and 8 committed as a machine-readable CSV; digitization and uncertainty audit committed"
-    validation_status: candidate
+    validation_status: qualitative_only
     benchmark_file: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020.yaml"
     observation_csv: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_observations.csv"
     source_audit: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
     operating_conditions_crosswalk: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_operating_conditions_crosswalk.md"
     comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_comparison_readiness.md"
-    claim_status: "Overall DCMD flux comparison candidate only; 0 of 53 observations are ready for quantitative model comparison because numerical permeate-side boundary conditions and channel geometry are unavailable. The figures remain qualitative trend evidence only. The original first-pass values are preserved; second-pass visual readings are recorded; three Figure 4 discrepancies were reviewed provisionally. Error bars are visible in Figures 4, 6, and 8, but their statistical definition and numerical endpoints are not established. Operating-condition metadata crosswalked against the paper; flux values remain provisional visual estimates. The current extraction contains no direct membrane-interface salinity measurement and cannot validate CP. No fitting or production solver change is authorized."
+    claim_status: "Qualitative trend benchmark only; 0 of 53 observations are ready for quantitative model comparison because numerical permeate-side boundary conditions and channel geometry are unavailable. A related 2018 paper reports 20 °C for a maximum-flux cold-stream condition, but this is not verified for all 2020 runs. The original first-pass values are preserved; second-pass visual readings are recorded; three Figure 4 discrepancies were reviewed provisionally. Error bars are visible in Figures 4, 6, and 8, but their statistical definition and numerical endpoints are not established. Operating-condition metadata crosswalked against the paper; flux values remain provisional visual estimates. The current extraction contains no direct membrane-interface salinity measurement and cannot validate CP. No fitting or production solver change is authorized."
 
 validation_split_policy:
   development: "Cases used to select or fit model parameters."
