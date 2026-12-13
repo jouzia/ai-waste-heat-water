@@ -168,3 +168,27 @@ The 2018 Bureau of Reclamation report documents separate membrane-screening expe
 No exact 3M membrane air-permeability or water-vapour permeance measurement for the GDR sheet was found in the reviewed sources. The Sterlitech Aspire QL822 listing is a separate ePTFE membrane with a polypropylene backing layer; it is not the 3M unsupported polypropylene membrane in the selected workbook. It cannot supply a permeability value for this 3M case.
 
 **Updated decision:** pore-value definition is clarified; the model-required mean pore radius remains unavailable. Solid PP conductivity remains literature-supported; effective porous-membrane conductivity remains a model-form estimate; exact 3M vapour permeance remains unavailable. Quantitative comparison and parameter fitting remain blocked.
+
+
+## 8. Additional 3M-specific pore-transport evidence from the Bureau of Reclamation study
+
+The same Tilton & DeCaluwe (2018) report contains more than a manufacturer specification. It characterizes the 3M 0.2 µm PP membrane in a separate bench-scale membrane-screening campaign and performs pore-scale transport calculations against that campaign's measured fluxes. This is valuable independent evidence for the same nominal membrane, but it is not the Villa GDR module experiment and must remain a separate source case.
+
+### Reported 3M 0.2 µm microstructure and tortuosity
+
+- Manufacturer values: bubble-point pore diameter 0.59 µm, thickness 110 µm, porosity 85% (Table 2).
+- FIB-SEM reconstruction: apparent pore size 0.78 µm, porosity 94.8%, TauFactor tortuosity 1.02 (Table 3). The authors explicitly caution that the reconstructed porosity is inflated because fine connecting fibres were unresolved; the resulting tortuosity is likely anomalously low. Do not use this as the physical tortuosity of the actual membrane.
+- Manufacturer-geometry correlation: tortuosity 1.56.
+- Fitted tortuosity against the separate screening flux at 60/20 °C: 1.86 for DGM and 1.54 for Fickian diffusion (Table 4).
+- For 3M 0.2 µm at permeate 20 °C, the report's Figure 31 gives approximate temperature-specific fitted tortuosities: DGM about 2.15, 1.95, 1.90, 1.85 for feed 30, 40, 50, 60 °C; Fickian about 1.35, 1.40, 1.48, 1.55 respectively. Figure values are approximate visual readings, not tabulated exact data.
+
+The report's Table 5 lists DGM predicted/experimental fluxes of 7.2/5.9, 18.9/15.6, 35.1/29.3, and 58.2/49.0 L m⁻² h⁻¹ at (30,20), (40,20), (50,20), and (60,20) °C. Table 6 lists Fickian predicted/experimental fluxes of 6.6/5.9, 17.4/15.6, 32.7/29.3, and 54.7/49.0 L m⁻² h⁻¹ for those same temperature pairs. The report also gives four cases with permeate 30 °C. These fluxes and fitted tortuosities belong to the separate modified-SEPA test campaign and are **not** the Villa GDR flux observations.
+
+### What this evidence changes — and what it does not
+
+1. It provides a source-grounded literature sensitivity range for a 3M 0.2 µm membrane's fitted transport tortuosity under the report's own 1D models and test conditions.
+2. It does not provide a direct gas permeability, water-vapour permeance, or transferable single tortuosity for the Villa plate-and-frame module.
+3. The report's own comparison found Fickian predictions had smaller and more consistent relative errors than DGM for its tested conditions; it also notes that average pore diameter may not be a representative length scale for these thin fibrous microstructures. Therefore, a simple DGM coefficient based only on the 0.59 µm bubble-point diameter and a generic tortuosity correlation is not established as a uniquely correct physical closure.
+4. The reported fitted tortuosities may be used only as an explicitly labelled external prior/sensitivity envelope in future work, never as values measured in the Villa experiment and never fitted to the Villa held-out conditions.
+
+Source: Tilton & DeCaluwe (2018), U.S. Bureau of Reclamation DWPR Report 209, especially Tables 2–6 and Figure 31. https://www.usbr.gov/research/dwpr/reportpdfs/report209.pdf
