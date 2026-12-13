@@ -76,7 +76,7 @@ cases:
     source_audit: "docs/GDR_3M_WORKBOOK_AUDIT_2026-10-11.md"
     comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_comparison_readiness.md"
     flow_rate_reconciliation: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_flow_rate_reconciliation.md"
-    claim_status: "12 condition-level fluxes were derived from cumulative distillate-volume time series; this is not model validation. Workbook has conflicting Theoretical-sheet membrane label and invalid flux columns; use raw volume/time and measured temperatures, and resolve flow-channel provenance before fitting. GDR links CC BY 4.0; preserve attribution and transformation notes."
+    claim_status: "12 condition-level fluxes were derived from cumulative distillate-volume time series; this is not model validation. Workbook static blocks declare 1.0 LPM for both feed and distillate streams, but high-range time-series sensor magnitudes differ and low-range channels are Inf; see the flow-rate reconciliation. The workbook provides spacer geometry and two hydraulic-diameter methods. Membrane/NaCl model inputs remain incomplete, so quantitative comparison and fitting are blocked. Preserve raw volume/time, measured temperatures, CC BY 4.0 attribution and transformation notes."
 
 
   - source_id: MD-DCMD-DYNAMIC-ALI-2020
