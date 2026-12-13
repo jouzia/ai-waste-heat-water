@@ -1,0 +1,70 @@
+source_id: MD-CPC-2020-DCMD
+citation: "Ameen et al. (2020), Water 12(6), 1575"
+doi: "10.3390/w12061575"
+configuration: "flat-sheet direct-contact membrane distillation"
+working_fluid: "synthetic aqueous NaCl solution"
+membrane:
+  material: PTFE
+  effective_area_cm2: 16
+  thickness_micrometres: 96
+  average_pore_diameter_micrometres: 0.22
+  porosity_percent: 78
+  flow_arrangement: counter_current
+  channel_width: null
+  channel_height: null
+  hydraulic_diameter: null
+  exact_permeate_flow_rate: null
+dataset:
+  observation_count: 53
+  figures: [4, 6, 8]
+  flux_values: "provisional visual estimates; not author-supplied tabular measurements"
+  first_pass_values_preserved: true
+  second_pass_screenshot_readings_recorded_for_all_observations: true
+  reviewed_figure_4_points: 3
+  csv_repository_path: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_observations.csv"
+  csv_transfer_status: pending
+digitization_audit:
+  file: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
+  second_pass_reading_agreement:
+    figure_4:
+      points: 20
+      mean_absolute_difference_kg_m2_h: 0.150
+      maximum_difference_kg_m2_h: 1.000
+    figure_6:
+      points: 18
+      mean_absolute_difference_kg_m2_h: 0.089
+      maximum_difference_kg_m2_h: 0.200
+    figure_8:
+      points: 15
+      mean_absolute_difference_kg_m2_h: 0.000
+      maximum_difference_kg_m2_h: 0.000
+  interpretation: "Transcription agreement only; not experimental measurement uncertainty or independent-operator digitization."
+experimental_uncertainty:
+  replicate_count_reported: false
+  standard_deviation_reported: false
+  standard_error_reported: false
+  instrument_accuracy_reported: false
+  numerical_error_bars_reported: false
+  digitization_uncertainty_quantified: false
+  figure_6_error_bar_meaning: unspecified
+  figure_6_error_bar_endpoints_digitized: false
+  quantitative_uncertainty_interval_assigned: false
+validation:
+  status: candidate
+  permitted_use: "Provisional overall DCMD flux comparison only, after CSV transfer and source-condition crosswalk."
+  natural_seawater_validation: false
+  direct_feed_side_membrane_interface_salinity_measurement: false
+  independent_concentration_polarization_validation: false
+  quantitative_independent_validation_approved: false
+  parameter_fitting_approved: false
+  weighted_fitting_from_visible_figure_6_whiskers_approved: false
+  salt_diffusivity_or_sherwood_or_cp_closure_fitting_approved: false
+  production_solver_changes_authorized: false
+  restrictions:
+    - "Do not fabricate error bars or uncertainty intervals."
+    - "Do not infer missing channel geometry or exact permeate flow rate."
+    - "Do not treat screenshot-reading differences as experimental uncertainty."
+    - "Do not treat synthetic NaCl observations as natural-seawater validation."
+    - "Do not claim direct or independent concentration-polarization validation."
+    - "Do not fit parameters to these provisional visual estimates."
+claim_status: "Candidate overall DCMD comparison data only; not approved for quantitative independent validation or parameter fitting."
