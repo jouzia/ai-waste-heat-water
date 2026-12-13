@@ -1,4 +1,6 @@
+
 import math
+from itertools import pairwise
 
 import pytest
 
@@ -13,8 +15,12 @@ from ai_water.nacl_properties import (
 @pytest.mark.parametrize(
     ("temperature_c", "expected_alpha"),
     [
-        (40.0, 1.2068), (45.0, 1.2186), (50.0, 1.2308),
-        (55.0, 1.2436), (60.0, 1.2568), (65.0, 1.2704),
+        (40.0, 1.2068),
+        (45.0, 1.2186),
+        (50.0, 1.2308),
+        (55.0, 1.2436),
+        (60.0, 1.2568),
+        (65.0, 1.2704),
     ],
 )
 def test_alpha_matches_published_villa_setpoint_table(
@@ -66,8 +72,7 @@ def test_water_activity_decreases_with_molality() -> None:
         for molality in (0.0, 0.01, 0.06872, 0.1, 0.5, 1.0, 3.0, 6.0)
     ]
     assert all(
-        later < earlier
-        for earlier, later in zip(activities, activities[1:])
+        earlier > later for earlier, later in pairwise(activities)
     )
 
 
@@ -79,8 +84,12 @@ def test_g_per_litre_conversion_requires_explicit_solution_density() -> None:
 @pytest.mark.parametrize(
     ("temperature_c", "molality"),
     [
-        (-0.01, 0.1), (100.01, 0.1), (25.0, -0.01),
-        (25.0, 6.01), (math.nan, 0.1), (25.0, math.inf),
+        (-0.01, 0.1),
+        (100.01, 0.1),
+        (25.0, -0.01),
+        (25.0, 6.01),
+        (math.nan, 0.1),
+        (25.0, math.inf),
     ],
 )
 def test_out_of_domain_inputs_are_rejected(
@@ -91,4 +100,6 @@ def test_out_of_domain_inputs_are_rejected(
 
 
 def test_alpha_interpolation_is_linear_between_table_points() -> None:
-    assert debye_huckel_alpha(42.5) == pytest.approx((1.2068 + 1.2186) / 2.0)
+    assert debye_huckel_alpha(42.5) == pytest.approx(
+        (1.2068 + 1.2186) / 2.0
+    )
