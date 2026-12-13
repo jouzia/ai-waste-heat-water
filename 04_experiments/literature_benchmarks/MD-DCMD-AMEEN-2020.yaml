@@ -14,6 +14,8 @@ membrane:
   channel_height: null
   hydraulic_diameter: null
   exact_permeate_flow_rate: null
+  permeate_side_temperature_values: null
+  quantitative_module_boundary_conditions_complete: false
 dataset:
   observation_count: 53
   figures: [4, 6, 8]
@@ -27,6 +29,7 @@ digitization_audit:
   file: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_digitization_audit.md"
   operating_conditions_crosswalk: "04_experiments/literature_benchmarks/MD-DCMD-AMEEN-2020_operating_conditions_crosswalk.md"
   operating_conditions_crosswalk_status: consistent_with_paper_sections_3_1_to_4_3
+  source_condition_completeness: incomplete_permeate_side_numeric_conditions_and_channel_geometry_not_reported
   second_pass_reading_agreement:
     figure_4:
       points: 20
