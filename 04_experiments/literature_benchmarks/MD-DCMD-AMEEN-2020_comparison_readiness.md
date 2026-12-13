@@ -74,9 +74,9 @@ Reassess quantitative readiness only if reliable source evidence supplies the mi
 - Qualitative trend evidence: 3 figure-level trends.
 - Parameter fitting approved: no.
 - Production solver changes authorized: no.
-- Validation status remains: candidate.
+- Validation status: qualitative_only.
 
-This assessment does not change the benchmark's validation status or promote the visual readings to quantitative validation data.
+The benchmark is now classified as qualitative_only in the registry. This does not promote the visual readings to quantitative validation data.
 
 
 ## Additional primary-source check: related 2018 experimental paper
