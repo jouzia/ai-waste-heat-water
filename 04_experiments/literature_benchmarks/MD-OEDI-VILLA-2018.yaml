@@ -53,6 +53,30 @@ extraction_rules:
   - "Split development and held-out configurations before parameter fitting."
   - "Report whether operating conditions and membrane geometry fall inside the model's applicability domain."
   - "Attribute the dataset under CC BY 4.0, link the licence, and state changes. Keep measured Data-sheet values separate from calculated values in Theoretical sheets."
+flow_rate_reconciliation: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_flow_rate_reconciliation.md"
+flow_rate_reconciliation_status: workbook_declares_1_lpm_for_both_process_streams_but_time_series_sensor_magnitudes_conflict
+workbook_declared_flow_rates:
+  feed_lpm: 1.0
+  distillate_lpm: 1.0
+  scope: "Static calculation block repeated in all 12 condition sheets; labels both as Measured."
+  source_verified_across_all_12_sheets: true
+  sensor_corroboration: false
+  feed_high_sensor_median_signed_lpm: -0.603429
+  distillate_high_sensor_median_signed_lpm: 0.424809
+  feed_low_sensor_nonfinite_records: 631
+  distillate_low_sensor_nonfinite_records: 631
+  sensor_sign_convention_documented: false
+channel_geometry:
+  channel_length_m: 1.04
+  channel_width_m: 0.222
+  channel_height_m: 0.0018
+  spacer_type: diamond_mesh
+  spacer_mesh_length_m: 0.016
+  spacer_mesh_width_m: 0.0108
+  filament_diameter_m: 0.0009
+  spacer_porosity: 0.921035227542858
+  hydraulic_diameter_neglecting_spacer_m: 0.003571045576407507
+  hydraulic_diameter_porosity_method_m: 0.002519819063290635
 comparison_readiness_assessment: "04_experiments/literature_benchmarks/MD-OEDI-VILLA-2018_comparison_readiness.md"
 comparison_readiness:
   condition_count: 12
@@ -61,7 +85,7 @@ comparison_readiness:
   channel_geometry_available: true
   quantitative_model_comparison_ready: false
   blocking_items:
-    - "Flow sensor channels include negative values and Inf; exact nominal feed/permeate flow basis requires resolution."
+    - "Workbook declares 1.0 LPM for both process streams in all 12 static calculation blocks, but high-range time-series sensor magnitudes conflict and low-range channels are Inf; sign/calibration convention is undocumented."
     - "Membrane thermal conductivity and model-specific membrane transport parameters are not established by the workbook."
     - "Current model water-activity treatment must be made compatible with the 4 g/L NaCl feed."
   parameter_fitting_approved: false
