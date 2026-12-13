@@ -77,3 +77,26 @@ Reassess quantitative readiness only if reliable source evidence supplies the mi
 - Validation status remains: candidate.
 
 This assessment does not change the benchmark's validation status or promote the visual readings to quantitative validation data.
+
+
+## Additional primary-source check: related 2018 experimental paper
+
+A related earlier paper by the same experimental group was located:
+
+Ibrahim & Ameen (2018), *Desalination of Highly Saline Water Using Direct Contact Membrane Distillation (DCMD)*, Al-Khwarizmi Engineering Journal 14(2), 116–122, DOI: 10.22153/kej.2018.12.005.
+
+This is relevant because it reports the same distinctive module and membrane specifications: 16 cm² effective area, commercial PTFE, 0.22 µm pore size, 96 µm thickness, and 78% porosity. It also identifies the Delta-built module and counter-current hot/cold circulation. Its abstract reports a maximum-flux condition with hot feed at 65 °C and cold stream at 20 °C. The earlier paper describes the same 0.3–1.07 L/min feed-flow range and a constant but numerically unspecified permeate flow.
+
+**How this evidence is treated:** the 20 °C cold-side value is a documented operating point in the related 2018 paper, not a verified run-by-run permeate inlet temperature for all 53 observations in the 2020 paper. The 2020 paper itself states that four thermometers recorded the inlet and outlet temperatures of both channels, but it does not publish the numerical readings in its accessible methods/results text. The earlier paper therefore provides useful apparatus lineage and a plausible cold-side reference, but it does not authorize assigning 20 °C to every 2020 observation.
+
+The 2018 paper also does not provide the exact permeate flow rate or a complete numerical channel cross-section and channel length sufficient to reconstruct hydraulic diameter and velocity. Its schematic/photographic module documentation is not a dimensioned channel drawing.
+
+## Source recovery result
+
+- A separate supplementary-data link was not found on the accessible 2020 MDPI article page.
+- The 2020 article describes measurement of all four channel inlet/outlet temperatures, but the numerical series are not tabulated in the accessible article.
+- The related 2018 paper reports 20 °C as the cold-stream temperature for its maximum-flux result, but this cannot be transferred to every 2020 run without confirmation that the full experimental protocol was unchanged.
+- The permeate-side flow rate remains numerically unknown in both accessible descriptions.
+- Channel width, channel height, channel length and hydraulic diameter remain unestablished.
+
+**Updated decision:** quantitative source-matched comparison remains blocked for all 53 observations. The 2018 paper narrows one boundary-condition uncertainty but does not close the complete boundary-condition or geometry gap.
