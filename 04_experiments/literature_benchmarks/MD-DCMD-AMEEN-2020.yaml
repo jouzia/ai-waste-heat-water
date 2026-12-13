@@ -80,8 +80,8 @@ experimental_uncertainty:
   error_bar_endpoints_digitized: false
   quantitative_uncertainty_interval_assigned: false
 validation:
-  status: candidate
-  permitted_use: "Provisional overall DCMD flux comparison only; independent-variable metadata crosswalked against the paper, but flux values remain visual estimates."
+  status: qualitative_only
+  permitted_use: "Qualitative trend discussion only; 53 provisional visual flux estimates are not ready for source-matched quantitative model comparison because permeate-side numerical conditions and channel geometry remain incomplete."
   natural_seawater_validation: false
   direct_feed_side_membrane_interface_salinity_measurement: false
   independent_concentration_polarization_validation: false
@@ -97,4 +97,4 @@ validation:
     - "Do not treat synthetic NaCl observations as natural-seawater validation."
     - "Do not claim direct or independent concentration-polarization validation."
     - "Do not fit parameters to these provisional visual estimates."
-claim_status: "Candidate overall DCMD comparison data only; not approved for quantitative independent validation or parameter fitting."
+claim_status: "Qualitative trend benchmark only. Related 2018 paper reports a 20 °C cold-stream condition for a maximum-flux case, but this is not verified for all 2020 runs; numerical permeate flow and channel geometry remain unavailable. Not approved for quantitative model comparison or parameter fitting."
