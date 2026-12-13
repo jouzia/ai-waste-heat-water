@@ -106,7 +106,7 @@ nacl_thermodynamic_status:
   independent_screening_activity_2026_correlation: 0.997849
   doe_pitzer_dilute_scaled_activity_25c: 0.997662
   doe_pitzer_dilute_scaled_activity_60c: 0.997731
-  preferred_thermodynamic_framework: "Pitzer binary-NaCl osmotic coefficient / water activity"
+  preferred_thermodynamic_framework: "Partanen & Partanen (2020) traceable extended-Huckel NaCl activity/osmotic-coefficient parameterization; Partanen et al. (2017) dilute cross-check; Pitzer (1984) foundational EOS"
   iapws08_standard_seawater_valid_for_binary_nacl: false
   local_axial_molality_updates_reflected_by_current_override: false
   binary_nacl_pitzer_implementation_complete: false
