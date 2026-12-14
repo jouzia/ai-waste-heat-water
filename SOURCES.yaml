@@ -44,7 +44,7 @@ sources:
     status: "primary experimental source; full-text PDF accessible; Figures 4-6 contain flux curves for water and NaCl feeds at three recirculation rates, Figures 8-12 contain polarization results, and Table 1 reports inferred heat/membrane coefficients; numerical point extraction not yet performed; overlap with the 1999 benchmark remains unresolved"
     access_date: "2026-11-27"
 
-  - id: MD-DCMD-PRIMARY-1999
+   - id: MD-DCMD-PRIMARY-1999
     title: "Temperature and concentration polarization in membrane distillation of aqueous salt solutions"
     authors: "Martínez-Díez, L.; Vázquez-González, M.I."
     year: 1999
@@ -56,8 +56,8 @@ sources:
       - "publisher-preview evidence on calculated concentration-polarization results; direct membrane-interface salinity measurement is not established from the accessible source"
     doi: "10.1016/S0376-7388(98)00349-4"
     url: "https://doi.org/10.1016/S0376-7388(98)00349-4"
-        status: "primary experimental source; raw observations not retrieved; publisher preview supports membrane/module geometry and stability/replication details; polarization quantities are calculated in the accessible account, not established as direct interface-salinity measurements; quantitative reconstruction and validation remain blocked"
-        access_date: "2026-12-12"
+    status: "primary experimental source; raw observations not retrieved; full numerical figures remain inaccessible; publisher preview supports membrane/module geometry and stability/replication details; polarization quantities are calculated in the accessible account, not established as direct interface-salinity measurements; quantitative reconstruction and validation remain blocked"
+    access_date: "2026-12-12"
 
 
 
