@@ -72,7 +72,8 @@ def test_water_activity_decreases_with_molality() -> None:
         for molality in (0.0, 0.01, 0.06872, 0.1, 0.5, 1.0, 3.0, 6.0)
     ]
     assert all(
-        earlier > later for earlier, later in pairwise(activities)
+        later < earlier
+        for earlier, later in pairwise(activities)
     )
 
 
